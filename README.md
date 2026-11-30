@@ -1,0 +1,72 @@
+# Elucidata's Website Library Correction and Translation Skill
+
+────────────────────────────────────────
+Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta. See [NOTICE](NOTICE).
+
+Corrects a Polly Dark web page against the **Website Design Library** in Figma and translates it into four final frames: Polly Dark Desktop and Mobile, Polly Luminous Desktop and Mobile. The rules live in the library, on the page **Page Translation — Process & Rules**. This skill runs that process with an AI agent, two AI reviewers and your approval at every step.
+
+## Before you install
+- **Claude Code** (app or terminal) or **OpenAI Codex**. A normal chat in claude.ai or ChatGPT can't run it.
+- The **Figma connector** (Figma MCP server) added and signed in, with write access.
+- **View access** to the Website Design Library, and **edit access** to the file you'll build in. Ask Akash Gupta for access.
+- **Read access to this repository.**
+
+## Install · Claude Code
+Run these once, in a terminal:
+
+```bash
+claude plugin marketplace add albusakash/elucidata-teamskills
+```
+
+```bash
+claude plugin install website-library@elucidata-teamskills
+```
+
+Then start a new session. Ask for it by name ("run page translation on the Partnership page"), or type `/website-library:page-translation`.
+
+## Update · Claude Code
+At the start of every run the skill compares its version with the one recorded in the library (Read Me › Usage log › Current skill version) and tells you when to update. To update:
+
+```bash
+claude plugin marketplace update elucidata-teamskills
+```
+
+```bash
+claude plugin update website-library@elucidata-teamskills
+```
+
+Then restart Claude Code.
+
+## Install · Codex
+Codex uses the same skill format. Copy the folder `plugins/website-library/skills/page-translation` into Codex's skills folder, keeping the folder name. Check the Codex documentation for that folder's location on your machine. Add the Figma MCP server to Codex as well. To update, pull this repository and copy the folder again.
+
+## How a run goes
+1. The banner, then the environment checks: tools, Figma sign-in, library access, edit access, skill version.
+2. You make a page named after the website page (under ——— Final Pages ——— in the library) and paste the original frame at the far left.
+3. A read-only first pass: what your page has, then Step 1 in five groups (Automated, Library matches, Section names, Outside the library, Infographics). Nothing is built until you say yes.
+4. Four builds: Dark Desktop, Dark Mobile, Luminous Desktop, Luminous Mobile. Each one is reviewed by The Librarian and The Tailor, checked again by the AI, and approved by you.
+5. Close-out: notes cards, a Usage log row and a Translated pages row (after your yes), and any library requests for Akash Gupta.
+
+The library itself is read-only: the AI only works on your page and adds the two log rows.
+
+## Releasing a new version (owner)
+1. Change the files and raise `version` in `plugins/website-library/.claude-plugin/plugin.json`, in `.claude-plugin/marketplace.json`, and in `SKILL.md` (the "Skill version" lines and the banner).
+2. Run `claude plugin validate .` and push.
+3. Change **Read Me › Usage log › Current skill version** in the library (node `976:9`) to the new version, so running copies ask to update.
+
+## Contents
+```text
+.claude-plugin/marketplace.json
+plugins/website-library/
+  .claude-plugin/plugin.json
+  NOTICE
+  skills/page-translation/
+    SKILL.md
+    reviewers/librarian.md
+    reviewers/tailor.md
+    templates/kickoff.md
+    templates/report.md
+    templates/log-row.md
+NOTICE
+README.md
+```

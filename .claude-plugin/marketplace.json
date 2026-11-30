@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "elucidata-teamskills",
+  "description": "Elucidata team skills for Claude Code. Created by Akash Gupta.",
+  "owner": {
+    "name": "Akash Gupta",
+    "email": "akash.gupta@elucidata.io"
+  },
+  "plugins": [
+    {
+      "name": "website-library",
+      "description": "Elucidata's Website Library Correction and Translation Skill: corrects a Polly Dark web page against the Website Design Library in Figma and translates it into Polly Dark and Polly Luminous, Desktop and Mobile.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akash Gupta",
+        "email": "akash.gupta@elucidata.io"
+      },
+      "source": "./plugins/website-library"
+    }
+  ]
+}
