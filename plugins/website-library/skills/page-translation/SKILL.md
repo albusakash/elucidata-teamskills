@@ -1,6 +1,6 @@
 ---
 name: page-translation
-description: Elucidata's Website Library correction and translation skill. Use when someone brings a Polly Dark web page into Figma and wants it corrected against the Website Design Library and translated into four final frames (Polly Dark Desktop and Mobile, Polly Luminous Desktop and Mobile), or says "page translation", "translate this page", "reform this page", "make the mobile / Luminous version" of a website page.
+description: Elucidata's Website Library correction and translation skill. Use when someone brings a Polly Dark web page into Figma and wants it corrected against the Website Design Library and translated into four final frames (Polly Dark Desktop and Mobile, Polly Luminous Desktop and Mobile), or says "page translation", "translate this page", "reform this page", "make the mobile / Luminous version" of a website page. Every run starts by printing the skill's banner and working agreement and waiting for the user to reply "agreed".
 ---
 
 <!--
@@ -12,18 +12,39 @@ This header, the banner below and the Notice section must stay in this file and 
 
 # Elucidata's Website Library Correction and Translation Skill
 
-**Skill version: 1.0.0**
+## Start of every run (mandatory, before anything else)
 
-## Banner (print first, every run)
-
-Before any tool call or other text, print exactly:
+Your first output in every run is the banner and the working agreement below, exactly as written, before any tool call or other text. Fill in the page and file if the user has already named them; otherwise leave the wording as it is. Then stop and wait. Do nothing else until the user replies "agreed" (or clearly agrees). If they don't agree, don't start.
 
 ```text
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.0.0
+Skill version 1.1.0
 ```
+
+**Working agreement: what I will and won't do**
+
+**I will not:**
+- change, move, rename or delete anything in the Website Design Library: components, styles, variables, foundation and doc pages, the Tech Page, other final pages or the Changelog;
+- change your original frame;
+- create new styles, colours, variables or components;
+- touch any page or file other than the one named below;
+- apply anything without your clear yes. Silence is not a yes.
+
+**I will only:**
+- read the library;
+- work on **{{your page}}** in **{{your file}}**. If you haven't told me yet, I'll ask, and name it before I write anything;
+- make copies of your original frame beside it, and build only on those copies;
+- after your yes, add one row to Read Me › Usage log and one to Read Me › Translated pages.
+
+**If something goes wrong:** I stop, tell you exactly what changed and where, and don't try to fix the library myself. If you ever see me about to touch something outside this list, say **"stop"**.
+
+Reply **"agreed"** to continue.
+
+---
+
+**Skill version: 1.1.0**
 
 ## Notice (protected)
 
@@ -45,7 +66,8 @@ The Figma file **Website Design Library** (file key `GjQ0GACt0AmHOhoReHivcN`) is
 2. **Library gaps become requests.** A missing part, a new section type or a rule that doesn't fit goes to Akash Gupta as a request in the report and the Usage log row. Carry on with the closest locked part.
 3. **Approval is explicit.** The translator (page owner) approves every item on their page. Silence is never a yes. Nothing is built before the first-pass reply is approved.
 4. **The original frame is never changed.** Work on copies.
-5. If a Dark text can't be edited or moved from your side, say "Figma wouldn't let me edit/move it from my side" and give the user the manual step (Page · Location · Layer · Currently · Change to). Don't explain the cause.
+5. **Name every write.** Before each write, print one line naming exactly where it goes, for example `✎ Writing to: Partnership › Partnership · Polly Dark · Desktop`. If the target is outside the working agreement, don't write: stop and tell the user. If the user says "stop", stop at once and report what has changed so far.
+6. If a Dark text can't be edited or moved from your side, say "Figma wouldn't let me edit/move it from my side" and give the user the manual step (Page · Location · Layer · Currently · Change to). Don't explain the cause.
 
 ## Step 1 · Environment gate
 
@@ -124,7 +146,7 @@ Check Migration › Caution after every build.
 - Switch page at most once per `use_figma` call; load other nodes with `getNodeByIdAsync`.
 - Pasting a library part as layers: `createInstance()` → `detachInstance()`, then detach nested buttons, tags and arrow links; icon drawings (`Icon` set, `Render SVG Icon`) stay linked. Keep the component's name and layer names.
 - In another file, parts and styles come from the published library (import by key); the style check then accepts library styles.
-- Moving or cloning a frame needs every font in it loaded. Some Dark frames and texts can't be moved or edited from the connector: ask the user to copy-paste or edit by hand (hard limit 5).
+- Moving or cloning a frame needs every font in it loaded. Some Dark frames and texts can't be moved or edited from the connector: ask the user to copy-paste or edit by hand (hard limit 6).
 - Doc text in the library uses raw text, not styles.
 - Component sets sit inside 1360-wide Section frames that clip; never widen them.
 - Hidden layers ignore sizing changes: show, set, hide again.

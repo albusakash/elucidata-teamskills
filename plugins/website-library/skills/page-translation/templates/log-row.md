@@ -10,7 +10,7 @@ Clone the hidden `Row / Template` in table `976:11`, place it at the end, make i
 
 | Date | User | File and link | Pages made | Library version | Skill version | AI tool and model | AI or manual | Requests |
 |---|---|---|---|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{name (email), from the Figma account}} | {{file name · link}} | {{page · the four frame names}} | {{latest changelog version}} | 1.0.0 | {{tool · model}} | AI | {{library requests, or None}} |
+| {{YYYY-MM-DD}} | {{name (email), from the Figma account}} | {{file name · link}} | {{page · the four frame names}} | {{latest changelog version}} | 1.1.0 | {{tool · model}} | AI | {{library requests, or None}} |
 
 ## 2 · The working file
 
