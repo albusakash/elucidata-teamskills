@@ -10,11 +10,11 @@ Clone the hidden `Row / Template` in table `976:11`, place it at the end, make i
 
 | Date | User | File and link | Pages made | Library version | Skill version | AI tool and model | AI or manual | Requests |
 |---|---|---|---|---|---|---|---|---|
-| {{YYYY-MM-DD}} | {{name (email), from the Figma account}} | {{file name · link}} | {{page · the four frame names}} | {{latest changelog version}} | 1.1.0 | {{tool · model}} | AI | {{library requests, or None}} |
+| {{YYYY-MM-DD}} | {{name (email), from the Figma account}} | {{file name · link}} | {{page · the four frame names}} | {{latest changelog version}} | 1.2.0 | {{tool · model}} | AI | {{library requests, or None}} |
 
 ## 2 · The working file
 
-- **In the library file:** the same row goes on the notes card beside the Polly Dark Desktop frame.
+- **In the library file:** the same row goes on the notes card above the Polly Dark Desktop frame.
 - **In another file:** make a frame named `Usage log` on the same page, to the right of the four frames, with the same nine columns and the row.
 
 ## 3 · Read Me › Translated pages (library `815:226`)

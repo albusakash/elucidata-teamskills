@@ -42,10 +42,10 @@ Codex uses the same skill format. Copy the folder `plugins/website-library/skill
 
 ## How a run goes
 1. The banner, then the environment checks: tools, Figma sign-in, library access, edit access, skill version.
-2. You make a page named after the website page (under ——— Final Pages ——— in the library) and paste the original frame at the far left.
+2. You make a page named after the website page (under ——— Final Pages ——— in the library) and paste the original frame at the far left. The AI shows an intake card (page name, frames, your name from Figma) for you to confirm.
 3. A read-only first pass: what your page has, then Step 1 in five groups (Automated, Library matches, Section names, Outside the library, Infographics). Nothing is built until you say yes.
 4. Four builds: Dark Desktop, Dark Mobile, Luminous Desktop, Luminous Mobile. Each one is reviewed by The Librarian and The Tailor, checked again by the AI, and approved by you.
-5. Close-out: notes cards, a Usage log row and a Translated pages row (after your yes), and any library requests for Akash Gupta.
+5. Close-out: one notes card above each frame, a Usage log row and a Translated pages row (after your yes), and any library requests for Akash Gupta.
 
 The library itself is read-only: the AI only works on your page and adds the two log rows.
 
@@ -65,6 +65,7 @@ plugins/website-library/
     reviewers/librarian.md
     reviewers/tailor.md
     templates/kickoff.md
+    templates/self-check.md
     templates/report.md
     templates/log-row.md
 NOTICE

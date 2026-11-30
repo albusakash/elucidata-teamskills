@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.1.0
+Skill version 1.2.0
 ```
 
 **Working agreement: what I will and won't do**
@@ -44,7 +44,12 @@ Reply **"agreed"** to continue.
 
 ---
 
-**Skill version: 1.1.0**
+After the agreement, three rules hold for the whole run:
+- **Fresh start.** If this skill was installed or updated in this conversation, ask the user to send "Run page translation" in a new turn before doing anything else. If this conversation doesn't yet show the banner, the agreement and the user's "agreed", you are not running the skill properly: print them now and wait.
+- **Status line.** Begin every message after "agreed" with one line: `<Page> · Step <n>/4 <frame type> · frame <id> · library <version> · skill <version>` (before the builds, use `Step 0/4 Intake` or `Step 0/4 First pass`).
+- **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
+
+**Skill version: 1.2.0**
 
 ## Notice (protected)
 
@@ -67,7 +72,7 @@ The Figma file **Website Design Library** (file key `GjQ0GACt0AmHOhoReHivcN`) is
 3. **Approval is explicit.** The translator (page owner) approves every item on their page. Silence is never a yes. Nothing is built before the first-pass reply is approved.
 4. **The original frame is never changed.** Work on copies.
 5. **Name every write.** Before each write, print one line naming exactly where it goes, for example `✎ Writing to: Partnership › Partnership · Polly Dark · Desktop`. If the target is outside the working agreement, don't write: stop and tell the user. If the user says "stop", stop at once and report what has changed so far.
-6. If a Dark text can't be edited or moved from your side, say "Figma wouldn't let me edit/move it from my side" and give the user the manual step (Page · Location · Layer · Currently · Change to). Don't explain the cause.
+6. If a Dark text can't be edited or moved from your side, say "Figma wouldn't let me edit/move it from my side" and give the user the manual step (Page · Location · Layer · Currently · Change to). Never name the cause: not a font, not the connector, not a limit.
 
 ## Step 1 · Environment gate
 
@@ -94,21 +99,33 @@ Tell the user one line, for example: `References: no variables · Organisms not 
 
 Then read **the Page Translation page in full** and **Migration › Caution** (`778:2` on `14:3`).
 
-## Step 3 · Intake check
+## Step 3 · Intake card
 
-Ask the user for the working file link (if not the library) and the page name. Check:
+Ask the user for the working file link (if not the library) and the website page name. Check:
 - there is a page named after the website page (under ——— Final Pages ——— when working in the library);
 - the original frame sits on it at the far left, untouched;
 - note what it carries from its old file: styles, variables and components from other files.
 
-Rules: Page Translation › Before you start (`972:2`).
+Then show this card and wait for "confirmed". Never invent the page name: use the user's words.
+
+```text
+Intake: please confirm
+- Website page name: <name>
+- Original frame: <name> (<id>), on page <page>. It is never changed.
+- Working page: <page> (under Final Pages / exception: "<the user's words>")
+- The four frames: <Page> · Polly Dark · Desktop, <Page> · Polly Dark · Mobile, <Page> · Polly Luminous · Desktop, <Page> · Polly Luminous · Mobile
+- User (from your Figma account): <name, email>
+Reply "confirmed" or correct any line.
+```
+
+Take the user's name and email from the Figma account check (`whoami`); don't ask for them. Rules: Page Translation › Before you start (`972:2`).
 
 ## Step 4 · First pass (read only)
 
 Follow Page Translation › First pass (`972:72`):
 1. **Study the reference** in the Ground rules reference order: library variables → Organisms and components → logged final pages. Read only what this page uses: the matching Tech Page final sections, the parts through the **Parts index** (`973:2`), and changelog rows after v0.40 that touch them.
 2. **Audit the page**, including section names against their own tag or heading, and infographics (check the changelog, Infographics `276:22`, Page Translation and Migration for newer rules first).
-3. **Reply** using `templates/kickoff.md`. Wait for the user's yes and answers.
+3. **Reply** by filling in `templates/kickoff.md` exactly: every group shown, every item numbered (A1, B2, C3 …), "None" where a group is empty. Wait for the user's approval, which can be by number ("approve all except D2").
 
 ## Step 5 · The four builds
 
@@ -124,19 +141,22 @@ In this order, each from the frame named:
 Frames sit to the right of the original in this order (Before you start › 5 · Frames). Library parts go in as layers, not linked components (Ground rules › Pages hold layers).
 
 For each build, run this loop:
-1. Build Changes, then Conversion, on the copy.
-2. Run **The Librarian** and **The Tailor** as read-only sub-agents, in parallel where your tool allows, one after the other where it doesn't. Fill in `reviewers/librarian.md` and `reviewers/tailor.md` for their briefs.
-3. Verify every finding in the file yourself.
-4. Report with `templates/report.md`.
-5. Wait for the user's approval, apply the approved fixes, then have the reviewers re-check the changed sections.
+1. **Build** Changes, then Conversion, on the copy. Post one progress line after each section, for example `✓ Capabilities · 3 Stat Cards · 41 layers`, and name every write first (hard limit 5).
+2. **Builder self-check.** Fill in `templates/self-check.md` with real counts, fix every fail, and fill in the "After fixes" column. This covers Migration › Caution. Show the table to the user.
+3. **Reviewers.** Run **The Librarian** and **The Tailor** as read-only sub-agents, in parallel where your tool allows, one after the other where it doesn't. Fill in `reviewers/librarian.md` and `reviewers/tailor.md` for their briefs, and give them the self-check table.
+4. **Verify** every finding in the file yourself.
+5. **Report** by filling in `templates/report.md` exactly.
+6. **Approval.** Wait for the user's approval by number, apply the approved fixes, re-run the self-check rows they touch, and have the reviewers re-check the changed sections. Show before and after counts, not just "fixed".
+
+**Changes from the approved plan.** If anything is done, or recommended, differently from an item the user approved in the first pass or a report, list it under "Changes from the approved plan" in the next report and ask before doing it. Never change course silently.
 
 At build 3, always ask, never decide: Highlight Icon Card vs Solution Card for each Highlight card, the Stat Block accent, and every part that isn't 1:1 (Changes · Layer 2 › 13).
 
-Check Migration › Caution after every build.
+Don't start the next build until the current one is approved, fixed and re-checked, and the user says go.
 
 ## Step 6 · Close-out
 
-1. A notes card beside each final frame: what changed, what is open, the manual steps.
+1. One notes card per final frame, centred above it: what changed section by section (each marked Automated · confirm once or Needs your confirmation), what is open, the manual steps.
 2. Show the Usage log row and the Translated pages row (`templates/log-row.md`). After the user's yes, add them: one in the working file, one in Read Me › Usage log (clone the hidden `Row / Template` in table `976:11`, make it visible, fill it in), one in Read Me › Translated pages.
 3. List the library requests for Akash Gupta.
 4. Final report: what was done, what is open, what was not checked.
