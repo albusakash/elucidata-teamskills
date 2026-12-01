@@ -11,17 +11,20 @@ Use after the first pass (Page Translation › First pass `972:72`), once the in
 `{{Page}} · Step 0/4 First pass · frame {{original id}} · library {{version}} · skill {{version}}`
 
 ### Overview
-- **Mode:** {{Template translation, against Tech Page Final · v0.40 / Library translation, section by section: {{n}} of {{m}} sections have no template}}
-- **References used:** {{library version}} · {{library variables: yes / none, so binding is skipped}} · {{Organisms: built / not built, so the components are the reference}} · Tech Page Final · v0.40 · changelog rows after v0.40 that touch this page: {{list, or None}}
+- **Mode:** {{Template translation / Library translation, section by section: {{n}} of {{m}} sections have no template}}
+- **References used:** {{library version}} · {{library variables: yes / none, so binding is skipped}} · components (Must) · Organisms doc {{version}} (Format, Card grids) · examples from Tech Page Final · v0.40 · changelog rows after v0.40 that touch this page: {{list, or None}}
+- **Working file:** {{the library, page under Final Pages / <file>: frames you'll paste by hand, listed in Questions}}
 - **Your page now:** **{{frame name}}** · {{width × height}} · {{n}} sections · from its old file: {{styles (count), variables (layers), components}}
 - **Totals:** {{n}} automatic · {{n}} need your call · by category: Parts {{n}} · Naming {{n}} · Typography {{n}} · Colour {{n}} · Spacing & shape {{n}} · Render {{n}}
 - **Footer and Sub Footer:** replaced with the library versions (not a question).
 
 ### Outline
 
-| Block | Section (by content) | Match | Parts | Naming | Type | Colour | Spacing & shape | Render |
-|---|---|---|---|---|---|---|---|---|
-| D | {{Hero}} | {{exact / reform into <library section> / library translation}} | {{n or –}} | | | | | |
+| Block | Section (by content) | Match | Built from (Format · Must parts · Example · grid) | Parts | Naming | Type | Colour | Spacing & shape | Render |
+|---|---|---|---|---|---|---|---|---|---|
+| D | {{Hero}} | {{exact / reform into <library section> / library translation}} | {{Organisms Hero copy id · Stat Frame 237:53, Button 605:14 · Tech Page Hero · –}} | {{n or –}} | | | | | |
+
+The "Built from" column is the build plan: each part is cloned from the variant named, in all four versions.
 
 ### A · Automatic · one yes for the whole table
 

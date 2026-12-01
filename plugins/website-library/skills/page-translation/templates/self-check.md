@@ -2,24 +2,24 @@
 
 # Template · Builder self-check
 
-Fill in after each build, before the reviewers start (Page Translation › AI review › 1b · Builder self-check). Use real counts read from the file, never estimates. Fix every fail, then fill in "After fixes". Show the table to the user and give it to both reviewers.
+Fill in after each build, before the reviewers start (Page Translation › AI review › 1b · Builder self-check). Every count comes from `scripts/compare.js` output or a read of the file, never from memory or an estimate. Fix every fail, re-run the compare on the sections you fixed, then fill in "After fixes". Show the table to the user and give it, with the compare output, to both reviewers.
 
 ---
 
-**Builder self-check** · {{frame name}} ({{id}}) · compared with {{source frame id}} and {{Tech Page final frame id}}
+**Builder self-check** · {{frame name}} ({{id}}) · content from {{source frame id}} · {{n}} sections, {{n}} layers
 
 | # | Check | How it's measured | Before fixes | After fixes | Pass |
 |---|---|---|---|---|---|
-| 1 | Glyph size and offset | Each glyph against the source icon box (Migration › Caution) | {{n}} off | {{n}} off | ✓ / ✗ |
-| 2 | Overflow | Children wider than their parent; text past its box | {{n}} | {{n}} | |
-| 3 | Styles from another file | Fills, strokes, effects, and each text range | {{n}} | {{n}} | |
-| 4 | Texts without a style | Count, by section | {{n}} | {{n}} | |
-| 5 | Sizing against the locked frame | Fill/Hug/Fixed, grow, alignment, matched by layer name | {{n}} differ | {{n}} differ | |
-| 6 | Strokes in layout | Auto layout frames with strokes counted in size | {{n}} | {{n}} | |
-| 7 | Section fill on the section layer | Each section (Migration › Caution) | {{n}} wrong | {{n}} wrong | |
-| 8 | Variables from the original file | Removed / left / added, by property. Every one is removed on Dark copies (Ground rules › Variables from other files); any left or added is a fail | {{r}} / {{l}} / {{a}} | {{r}} / {{l}} / {{a}} | |
-| 9 | Linked instances | Anything still linked except icon drawings | {{n}} | {{n}} | |
-| 10 | Card heights per row | Rows where side-by-side cards differ in height | {{n}} | {{n}} | |
-| 11 | Values off the primitive scale | Spacing, gap, radius, stroke weight and shadows not set by a library part: more than 4% or 1 px from the nearest primitive and not confirmed by the user (Ground rules › Primitive values · the 4% rule) | {{n}} | {{n}} | |
+| 1 | Parts against their component | `spec` against each Must part's variant: differences left (not counting width set by the row, or values you approved) | {{n}} | {{n}} | ✓ / ✗ |
+| 2 | Formats against Organisms | `spec` depth 1 against each section's Format: differences, each listed as your call | {{n}} | {{n}} | |
+| 3 | Overflow and content box | `fit` › overflow: children past their parent's content box, rows wider than the box, layers outside an unclipped parent | {{n}} | {{n}} | |
+| 4 | Side by side | `fit` › alignment: matching layers in a row at different y, different line counts, cards of different heights | {{n}} | {{n}} | |
+| 5 | Text | `fit` › text: forced breaks (Mobile), double spaces, spaces before a break, one word per line | {{n}} | {{n}} | |
+| 6 | Copy | `copy`: missing / added without a yes / order changed | {{m}} / {{a}} / {{o}} | {{m}} / {{a}} / {{o}} | |
+| 7 | Hygiene | `fit` › hygiene: styles from another file, variables, strokes in layout, linked instances (not icon drawings), texts without a style, raw fills | {{n}} | {{n}} | |
+| 8 | Fractions | `fit` › fractions on fixed sizes | {{n}} | {{n}} | |
+| 9 | Icons | Icon frames clip, each has a Glyph frame that clips, blur as on the component, glyph size against its siblings (Migration › Caution) | {{n}} off | {{n}} off | |
+| 10 | Values off the primitive scale | Library translation sections and drawings only: spacing, gap, radius, stroke weight, shadows more than 4% or 1 px from a primitive and not confirmed (Ground rules › Primitive values · the 4% rule) | {{n}} | {{n}} | |
+| 11 | Side-by-side look | Sections screenshotted beside their Format, Example or original; differences seen and not yet in rows 1–10 | {{n}} sections · {{n}} seen | {{n}} | |
 
-**Fails left after fixes:** {{list with layer links, or None}}
+**Fails left after fixes:** {{list with layer links and the compare line, or None}}

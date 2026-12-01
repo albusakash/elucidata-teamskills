@@ -11,17 +11,18 @@ Use after each build, once the self-check is done, both reviewers have reported 
 `{{Page}} · Step {{n}}/4 {{frame type}} · frame {{id}} · library {{version}} · skill {{version}}`
 
 ### Overview
-- **Step:** {{Page}} · Step {{n}}: {{before frame}} → {{after frame}} · compared with {{Tech Page final frame}} · library {{version}} · {{date}}
+- **Step:** {{Page}} · Step {{n}}: content from {{content source frame}} → {{after frame}} · parts and formats: {{theme · device}} · library {{version}} · {{date}}
 - **Mode:** {{Template translation / Library translation for sections: …}}
-- **Checked:** {{layers checked}} layers, {{matched}} matched
+- **Compare:** parts {{n}} differences left · formats {{n}} · fit {{n}} · copy {{missing}} / {{added}} · side by side {{n}} seen
+- **Checked:** {{layers checked}} layers in {{n}} sections · reviewers: Librarian {{coverage line}} · Tailor {{coverage line}}
 - **Totals:** {{n}} automatic · {{n}} need your call · by category: Parts {{n}} · Naming {{n}} · Typography {{n}} · Colour {{n}} · Spacing & shape {{n}} · Render {{n}}
 - **Builder self-check:** {{n}} of 11 rows pass
 
 ### Outline
 
-| Block | Section (by content) | Parts | Naming | Type | Colour | Spacing & shape | Render |
-|---|---|---|---|---|---|---|---|
-| D | {{Hero}} | {{n or –}} | | | | | |
+| Block | Section (by content) | Built from | Compare left | Parts | Naming | Type | Colour | Spacing & shape | Render |
+|---|---|---|---|---|---|---|---|---|---|
+| D | {{Hero}} | {{Format · Must parts · Example}} | {{n}} | {{n or –}} | | | | | |
 
 ### A · Automatic · one yes for the whole table
 

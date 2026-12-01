@@ -1,0 +1,293 @@
+// Part of Elucidata's Website Library Correction and Translation Skill · Created by Akash Gupta · © 2026 Akash Gupta. See NOTICE.
+// compare.js · READ-ONLY. Paste the whole file into one use_figma call after filling in CONFIG. It never writes.
+// Modes:
+//   spec : compares the build with its reference, layer by layer (matched by name and position among same-named siblings).
+//   fit  : checks the build on its own: overflow, content box, text wrapping, side-by-side alignment, fractions, hygiene.
+//   copy : compares every visible text in the original section with the build.
+//   all  : all three.
+const CONFIG = {
+  mode: 'all',
+  build: '{{BUILD_ID}}',      // the built section or part
+  ref: '{{REF_ID}}',          // Must: the component variant · Format: the Organisms frame · Example: the Tech Page section
+  level: 'must',              // 'must' | 'format' | 'example'
+  depth: 99,                  // how deep the spec compare goes; use 1 for a Format shell
+  original: '{{ORIGINAL_ID}}',// the original section, for the copy check ('' to skip)
+  device: 'desktop',          // 'desktop' | 'mobile' (mobile flags forced line breaks)
+  limit: 150                  // most rows returned per list
+};
+
+// Line breaks: \n and the line separator (built from its char code so pasting can't break the script).
+const LS = String.fromCharCode(8232), BREAK = new RegExp('[\\n' + LS + ']'), SPACE_BREAK = new RegExp(' [\\n' + LS + ']| $');
+const r2 = v => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);
+const hex = c => '#' + [c.r, c.g, c.b].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+const styleCache = new Map();
+async function styleName(id) {
+  if (id === figma.mixed) return 'mixed';
+  if (!id || typeof id !== 'string') return '';
+  if (!styleCache.has(id)) {
+    const s = await figma.getStyleByIdAsync(id);
+    styleCache.set(id, s ? (s.remote ? 'FROM ANOTHER FILE: ' : '') + s.name : 'missing style');
+  }
+  return styleCache.get(id);
+}
+function paints(list) {
+  if (list === figma.mixed) return 'mixed';
+  if (!list || !list.length) return 'none';
+  const v = list.filter(p => p.visible !== false);
+  if (!v.length) return 'none';
+  return v.map(p => (p.type === 'SOLID' ? hex(p.color) + (p.opacity < 1 ? '@' + r2(p.opacity) : '') : p.type)).join('+');
+}
+function effects(list) {
+  if (!list || !list.length) return 'none';
+  return list.filter(e => e.visible !== false).map(e => [e.type, r2(e.radius), e.spread !== undefined ? r2(e.spread) : '', e.offset ? r2(e.offset.x) + ',' + r2(e.offset.y) : '', e.color ? hex(e.color) + '@' + r2(e.color.a) : ''].filter(x => x !== '').join(' ')).join(' + ') || 'none';
+}
+const isAL = n => n && 'layoutMode' in n && n.layoutMode !== 'NONE';
+function sizingH(n) { try { return n.layoutSizingHorizontal; } catch (e) { return 'FIXED'; } }
+function sizingV(n) { try { return n.layoutSizingVertical; } catch (e) { return 'FIXED'; } }
+
+// Icon drawings stay linked on pages; every other instance or component counts as a frame of layers.
+async function iconMain(n) {
+  if (n.type !== 'INSTANCE') return null;
+  const mc = await n.getMainComponentAsync();
+  const nm = mc ? (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name + ' › ' + mc.name : mc.name) : 'missing';
+  return /icon|render svg/i.test(nm) ? nm : null;
+}
+async function props(n) {
+  const p = { type: n.type === 'INSTANCE' || n.type === 'COMPONENT' ? 'FRAME' : n.type, visible: n.visible };
+  const parentAL = isAL(n.parent) && n.layoutPositioning !== 'ABSOLUTE';
+  if ('opacity' in n) p.opacity = r2(n.opacity);
+  if ('blendMode' in n) p.blend = n.blendMode;
+  if ('rotation' in n) p.rotation = r2(n.rotation);
+  if ('isMask' in n) p.mask = n.isMask;
+  if (isAL(n.parent)) { p.sizingH = sizingH(n); p.sizingV = sizingV(n); p.positioning = n.layoutPositioning; }
+  // sizes: only values that are set, never sizes that come from content
+  let fixW = sizingH(n) === 'FIXED', fixH = sizingV(n) === 'FIXED';
+  if (n.type === 'TEXT') { fixW = fixW && n.textAutoResize !== 'WIDTH_AND_HEIGHT'; fixH = fixH && (n.textAutoResize === 'NONE' || n.textAutoResize === 'TRUNCATE'); }
+  if (fixW) p.width = r2(n.width);
+  if (fixH) p.height = r2(n.height);
+  if (!parentAL && n.parent && n.parent.type !== 'PAGE') { p.x = r2(n.x); p.y = r2(n.y); }
+  if ('minWidth' in n) { p.minW = n.minWidth; p.maxW = n.maxWidth; p.minH = n.minHeight; p.maxH = n.maxHeight; }
+  if (isAL(n)) {
+    p.layout = n.layoutMode; p.wrap = n.layoutWrap;
+    p.padding = [n.paddingTop, n.paddingRight, n.paddingBottom, n.paddingLeft].map(r2).join('/');
+    p.gap = r2(n.itemSpacing);
+    if (n.layoutWrap === 'WRAP') p.gap2 = r2(n.counterAxisSpacing);
+    p.alignMain = n.primaryAxisAlignItems; p.alignCross = n.counterAxisAlignItems;
+    p.strokesInLayout = n.strokesIncludedInLayout;
+  }
+  if ('clipsContent' in n) p.clip = n.clipsContent;
+  if ('cornerRadius' in n) p.radius = n.cornerRadius === figma.mixed ? [n.topLeftRadius, n.topRightRadius, n.bottomRightRadius, n.bottomLeftRadius].map(r2).join('/') : r2(n.cornerRadius);
+  if ('cornerSmoothing' in n) p.smoothing = r2(n.cornerSmoothing);
+  if ('fills' in n && n.type !== 'TEXT') p.fill = (await styleName(n.fillStyleId)) || paints(n.fills);
+  if ('strokes' in n) {
+    p.stroke = (await styleName(n.strokeStyleId)) || paints(n.strokes);
+    if (n.strokes.length) {
+      p.strokeW = n.strokeWeight === figma.mixed || 'strokeTopWeight' in n ? ['strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight'].map(k => (k in n ? r2(n[k]) : r2(n.strokeWeight))).join('/') : r2(n.strokeWeight);
+      p.strokeAlign = n.strokeAlign;
+      p.dash = (n.dashPattern || []).join(',') || 'solid';
+    }
+  }
+  if ('effects' in n) p.effect = (await styleName(n.effectStyleId)) || effects(n.effects);
+  if (n.type === 'TEXT') {
+    const segs = n.getStyledTextSegments(['textStyleId', 'fillStyleId', 'fills']);
+    const ts = [], fs = [];
+    for (const s of segs) {
+      const t = (await styleName(s.textStyleId)) || 'NO TEXT STYLE';
+      const f = (await styleName(s.fillStyleId)) || 'raw ' + paints(s.fills);
+      if (!ts.includes(t)) ts.push(t);
+      if (!fs.includes(f)) fs.push(f);
+    }
+    p.textStyle = ts.join(' | '); p.textFill = fs.join(' | ');
+    p.alignH = n.textAlignHorizontal; p.alignV = n.textAlignVertical; p.resize = n.textAutoResize;
+    p.case = n.textCase === figma.mixed ? 'mixed' : n.textCase;
+    p.decoration = n.textDecoration === figma.mixed ? 'mixed' : n.textDecoration;
+    p.paraSpacing = r2(n.paragraphSpacing); p.maxLines = n.maxLines; p.truncation = n.textTruncation;
+    if (typeof n.textStyleId === 'string' && n.textStyleId) {
+      const st = await figma.getStyleByIdAsync(n.textStyleId);
+      if (st) {
+        const o = [];
+        if (n.fontSize !== figma.mixed && r2(n.fontSize) !== r2(st.fontSize)) o.push('size ' + r2(n.fontSize) + ' vs ' + r2(st.fontSize));
+        if (n.fontName !== figma.mixed && (n.fontName.family !== st.fontName.family || n.fontName.style !== st.fontName.style)) o.push('font ' + n.fontName.family + ' ' + n.fontName.style);
+        if (n.lineHeight !== figma.mixed && JSON.stringify(n.lineHeight) !== JSON.stringify(st.lineHeight)) o.push('line height');
+        if (n.letterSpacing !== figma.mixed && JSON.stringify(n.letterSpacing) !== JSON.stringify(st.letterSpacing)) o.push('letter spacing');
+        p.styleOverrides = o.join(', ') || 'none';
+      }
+    }
+  }
+  const icon = await iconMain(n);
+  if (icon) p.icon = icon;
+  return p;
+}
+
+// Layers by path: name plus position among same-named siblings. Linked icon drawings are compared as a whole.
+async function index(root, depth) {
+  const map = new Map();
+  const walk = async (n, path, d) => {
+    map.set(path, n);
+    if (d >= depth || !('children' in n) || (await iconMain(n))) return;
+    const seen = {};
+    for (const c of n.children) { seen[c.name] = (seen[c.name] || 0) + 1; await walk(c, path + '/' + c.name + '[' + seen[c.name] + ']', d + 1); }
+  };
+  await walk(root, '', 0);
+  return map;
+}
+function refPathFor(path, refMap) {
+  if (path === '') return { path: '', repeat: false };
+  const segs = path.slice(1).split('/');
+  let cur = '', repeat = false;
+  for (const seg of segs) {
+    const m = seg.match(/^(.*)\[(\d+)\]$/);
+    const name = m[1]; let i = +m[2];
+    let cand = cur + '/' + name + '[' + i + ']';
+    if (!refMap.has(cand)) {
+      while (i > 1 && !refMap.has(cur + '/' + name + '[' + i + ']')) i--;
+      cand = cur + '/' + name + '[' + i + ']';
+      if (!refMap.has(cand)) return null;
+      repeat = true;
+    }
+    cur = cand;
+  }
+  return { path: cur, repeat };
+}
+
+async function spec(build, ref) {
+  const bMap = await index(build, CONFIG.depth), rMap = await index(ref, CONFIG.depth);
+  const diffs = [], extra = [], usedRef = new Set();
+  for (const [path, b] of bMap) {
+    const m = refPathFor(path, rMap);
+    if (!m) { extra.push({ path: path || '(root)', id: b.id, type: b.type }); continue; }
+    usedRef.add(m.path);
+    const pb = await props(b), pr = await props(rMap.get(m.path));
+    if (path === '') for (const k of ['sizingH', 'sizingV', 'positioning', 'x', 'y']) { delete pb[k]; delete pr[k]; } // the root sits in a different parent
+    for (const k of new Set([...Object.keys(pb), ...Object.keys(pr)])) {
+      if (String(pb[k]) !== String(pr[k])) diffs.push({ path: path || '(root)', id: b.id, refId: rMap.get(m.path).id, prop: k, build: pb[k], ref: pr[k], repeat: m.repeat || undefined });
+    }
+  }
+  const missing = [...rMap.keys()].filter(p => !usedRef.has(p)).map(p => ({ path: p, refId: rMap.get(p).id, type: rMap.get(p).type }));
+  return { level: CONFIG.level, layersBuild: bMap.size, layersRef: rMap.size, differences: diffs.length, diffs: diffs.slice(0, CONFIG.limit), extra: extra.slice(0, CONFIG.limit), missing: missing.slice(0, CONFIG.limit) };
+}
+
+function lineHeightPx(n) {
+  if (n.lineHeight === figma.mixed || n.fontSize === figma.mixed) return null;
+  if (n.lineHeight.unit === 'PIXELS') return n.lineHeight.value;
+  if (n.lineHeight.unit === 'PERCENT') return n.fontSize * n.lineHeight.value / 100;
+  return n.fontSize * 1.2;
+}
+async function fit(root) {
+  const out = { overflow: [], text: [], alignment: [], fractions: [], hygiene: [] };
+  const abs = n => n.absoluteBoundingBox || { x: 0, y: 0, width: n.width, height: n.height };
+  const lines = n => { const lh = lineHeightPx(n); return lh ? Math.max(1, Math.round(n.height / lh)) : null; };
+  const all = [];
+  const walk = (n, hidden) => { const h = hidden || !n.visible; all.push({ n, hidden: h }); if ('children' in n && n.type !== 'INSTANCE') n.children.forEach(c => walk(c, h)); };
+  walk(root, false);
+  for (const { n, hidden } of all) {
+    // hygiene (hidden layers included)
+    for (const k of ['fillStyleId', 'strokeStyleId', 'effectStyleId', 'textStyleId']) {
+      if (k in n && typeof n[k] === 'string' && n[k]) { const s = await styleName(n[k]); if (s.startsWith('FROM ANOTHER FILE')) out.hygiene.push({ id: n.id, name: n.name, issue: s }); }
+    }
+    if (n.boundVariables && Object.keys(n.boundVariables).length) out.hygiene.push({ id: n.id, name: n.name, issue: 'variables bound: ' + Object.keys(n.boundVariables).join(', ') });
+    if (isAL(n) && n.strokesIncludedInLayout) out.hygiene.push({ id: n.id, name: n.name, issue: 'strokes counted in layout' });
+    if (n.type === 'INSTANCE') {
+      const mc = await n.getMainComponentAsync();
+      const nm = mc ? (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name) : '';
+      if (!/icon|render svg/i.test(nm)) out.hygiene.push({ id: n.id, name: n.name, issue: 'linked instance of ' + nm });
+    }
+    if (n.type === 'TEXT' && !n.textStyleId) out.hygiene.push({ id: n.id, name: n.name, issue: 'text without a text style' + (hidden ? ' (hidden)' : '') });
+    if ('fills' in n && n.fills !== figma.mixed && n.fills.some(p => p.visible !== false) && !n.fillStyleId && n.type !== 'TEXT' && !/VECTOR|BOOLEAN_OPERATION|STAR|POLYGON/.test(n.type)) out.hygiene.push({ id: n.id, name: n.name, issue: 'raw fill ' + paints(n.fills) + (hidden ? ' (hidden)' : '') });
+    if (hidden) continue;
+    // fractions on set sizes
+    const fw = sizingH(n) === 'FIXED' && n.type !== 'TEXT' && Math.abs(n.width - Math.round(n.width)) > 0.01;
+    const fh = sizingV(n) === 'FIXED' && n.type !== 'TEXT' && Math.abs(n.height - Math.round(n.height)) > 0.01;
+    if ((fw || fh) && /FRAME|RECTANGLE|GROUP/.test(n.type)) out.fractions.push({ id: n.id, name: n.name, size: r2(n.width) + ' × ' + r2(n.height) });
+    // content box
+    if (isAL(n) && n.children.length) {
+      const kids = n.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE');
+      const box = n.width - n.paddingLeft - n.paddingRight;
+      if (n.layoutMode === 'VERTICAL') kids.forEach(c => { if (c.width > box + 0.5) out.overflow.push({ id: c.id, name: c.name, issue: 'wider than its parent\'s content box', width: r2(c.width), box: r2(box), parent: n.name }); });
+      if (n.layoutMode === 'HORIZONTAL' && n.layoutWrap !== 'WRAP') {
+        const total = kids.reduce((a, c) => a + c.width, 0) + n.itemSpacing * Math.max(0, kids.length - 1);
+        if (total > box + 0.5) out.overflow.push({ id: n.id, name: n.name, issue: 'row wider than its content box', width: r2(total), box: r2(box) });
+      }
+    } else if ('children' in n && n.type !== 'INSTANCE' && n.type !== 'GROUP' && !n.clipsContent) {
+      n.children.filter(c => c.visible).forEach(c => { if (c.x < -0.5 || c.y < -0.5 || c.x + c.width > n.width + 0.5 || c.y + c.height > n.height + 0.5) out.overflow.push({ id: c.id, name: c.name, issue: 'outside its parent, not clipped', parent: n.name }); });
+    }
+    // text
+    if (n.type === 'TEXT') {
+      const t = n.characters, words = t.trim().split(/\s+/).filter(Boolean).length, l = lines(n);
+      if (BREAK.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'forced line break' + (CONFIG.device === 'mobile' ? ' (remove on Mobile)' : ''), text: t.slice(0, 80) });
+      if (SPACE_BREAK.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'space before a line break or at the end', text: t.slice(0, 80) });
+      if (/ {2,}/.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'double space', text: t.slice(0, 80) });
+      if (l && words > 1 && l >= words) out.text.push({ id: n.id, name: n.name, issue: 'one word per line (' + l + ' lines, ' + words + ' words)', text: t.slice(0, 80) });
+      if (n.textAutoResize === 'NONE' && l && lineHeightPx(n) && n.height + 0.5 < l * lineHeightPx(n)) out.text.push({ id: n.id, name: n.name, issue: 'fixed height may cut the text' });
+    }
+    // side by side: same-named siblings in a row must line up
+    if (isAL(n) && (n.layoutMode === 'HORIZONTAL' || n.layoutWrap === 'WRAP')) {
+      const groups = {};
+      n.children.filter(c => c.visible).forEach(c => { (groups[c.name] = groups[c.name] || []).push(c); });
+      for (const name in groups) {
+        const g = groups[name]; if (g.length < 2) continue;
+        const rows = {};
+        g.forEach(c => { const k = Math.round(abs(c).y); (rows[k] = rows[k] || []).push(c); });
+        for (const k in rows) {
+          const row = rows[k]; if (row.length < 2) continue;
+          const maps = [];
+          for (const c of row) maps.push(await index(c, 99));
+          const base = maps[0], baseAbs = abs(row[0]);
+          for (const [path, bn] of base) {
+            if (!path || !bn.visible) continue;
+            const by = abs(bn).y - baseAbs.y;
+            row.slice(1).forEach((c, i) => {
+              const other = maps[i + 1].get(path);
+              if (!other || !other.visible) return;
+              const oy = abs(other).y - abs(c).y;
+              if (Math.abs(oy - by) > 0.5) out.alignment.push({ row: n.name, layer: path.slice(1), first: bn.id, other: other.id, yFirst: r2(by), yOther: r2(oy) });
+              if (bn.type === 'TEXT' && other.type === 'TEXT') { const a = lines(bn), b = lines(other); if (a && b && a !== b) out.alignment.push({ row: n.name, layer: path.slice(1), first: bn.id, other: other.id, issue: 'lines differ: ' + a + ' vs ' + b }); }
+            });
+          }
+          if (new Set(row.map(c => r2(c.height))).size > 1) out.alignment.push({ row: n.name, issue: 'cards differ in height', heights: row.map(c => r2(c.height)).join(' / ') });
+        }
+      }
+    }
+  }
+  const counts = {}; for (const k in out) { counts[k] = out[k].length; out[k] = out[k].slice(0, CONFIG.limit); }
+  return { counts, ...out };
+}
+
+function texts(root) {
+  const out = [];
+  const walk = n => { if (!n.visible) return; if (n.type === 'TEXT') { const t = n.characters.replace(/\s+/g, ' ').trim(); if (t) out.push({ id: n.id, t }); } if ('children' in n) n.children.forEach(walk); };
+  walk(root);
+  return out;
+}
+function copy(original, build) {
+  const o = texts(original), b = texts(build), used = new Set(), missing = [], caseChanged = [], order = [];
+  let last = -1;
+  for (const x of o) {
+    let j = b.findIndex((y, k) => !used.has(k) && y.t === x.t), kind = 'same';
+    if (j < 0) { j = b.findIndex((y, k) => !used.has(k) && y.t.toLowerCase() === x.t.toLowerCase()); kind = 'case'; }
+    if (j < 0) { missing.push({ id: x.id, text: x.t.slice(0, 100) }); continue; }
+    used.add(j);
+    if (kind === 'case') caseChanged.push({ original: x.t.slice(0, 80), build: b[j].t.slice(0, 80), id: b[j].id });
+    if (j < last) order.push({ text: x.t.slice(0, 60), id: b[j].id });
+    last = Math.max(last, j);
+  }
+  const added = b.filter((y, k) => !used.has(k)).map(y => ({ id: y.id, text: y.t.slice(0, 100) }));
+  return { textsOriginal: o.length, textsBuild: b.length, missing: missing.slice(0, CONFIG.limit), added: added.slice(0, CONFIG.limit), caseChanged: caseChanged.slice(0, CONFIG.limit), orderChanged: order.slice(0, CONFIG.limit) };
+}
+
+const build = await figma.getNodeByIdAsync(CONFIG.build);
+if (!build) return { error: 'build node not found: ' + CONFIG.build };
+let page = build; while (page.type !== 'PAGE') page = page.parent;
+await figma.setCurrentPageAsync(page);
+const result = { build: build.name + ' (' + build.id + ')' };
+if (CONFIG.mode === 'spec' || CONFIG.mode === 'all') {
+  const ref = await figma.getNodeByIdAsync(CONFIG.ref);
+  result.spec = ref ? await spec(build, ref) : { error: 'reference not found: ' + CONFIG.ref };
+  if (ref) result.ref = ref.name + ' (' + ref.id + ')';
+}
+if (CONFIG.mode === 'fit' || CONFIG.mode === 'all') result.fit = await fit(build);
+if ((CONFIG.mode === 'copy' || CONFIG.mode === 'all') && CONFIG.original && !CONFIG.original.startsWith('{{')) {
+  const orig = await figma.getNodeByIdAsync(CONFIG.original);
+  result.copy = orig ? copy(orig, build) : { error: 'original not found: ' + CONFIG.original };
+}
+return result;

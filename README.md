@@ -44,7 +44,7 @@ Codex uses the same skill format. Copy the folder `plugins/website-library/skill
 1. The banner and the working agreement, ending with a light-hearted pledge (reply "I swear"), then the environment checks: tools, Figma sign-in, library access, edit access, skill version.
 2. You make a page named after the website page (under ——— Final Pages ——— in the library) and paste the original frame at the far left. The AI shows an intake card (page name, frames, your name from Figma) for you to confirm.
 3. A read-only first pass. Each section is matched to a library template, reformed into the closest library section, or (when nothing fits) given library translation; if more than 25% of sections have no template, the AI asks you first. The reply has an overview and outline, one Automatic table, Icons, Infographics, then one block per page section with only the items that need your call, and all open questions repeated at the end. Nothing is built until you say yes.
-4. Four builds: Dark Desktop, Dark Mobile, Luminous Desktop, Luminous Mobile. Each one is reviewed by The Librarian and The Tailor, checked again by the AI, and approved by you.
+4. Four builds: Dark Desktop, Dark Mobile, Luminous Desktop, Luminous Mobile. Each section is assembled from the library (the components, the Organisms formats and examples) and filled with your page's content, then checked by a compare script against the library, laid side by side with it, reviewed by The Librarian and The Tailor, checked again by the AI, and approved by you. Building in the library file is recommended; in another file you paste the library's section frames in by hand first.
 5. Close-out: one notes card above each frame, the session's Usage log frame closed, a Translated pages row (after your yes), and any library requests for Akash Gupta.
 
 Throughout the run the AI keeps one Usage log frame for your session in Read Me › Usage log and on your page, with a row each time it makes or changes something and every design decision you made.
@@ -67,6 +67,8 @@ plugins/website-library/
     SKILL.md
     reviewers/librarian.md
     reviewers/tailor.md
+    scripts/compare.js
+    templates/build-checklist.md
     templates/kickoff.md
     templates/self-check.md
     templates/report.md

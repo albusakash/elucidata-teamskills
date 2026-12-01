@@ -1,0 +1,41 @@
+<!-- Part of Elucidata's Website Library Correction and Translation Skill · Created by Akash Gupta · © 2026 Akash Gupta. See NOTICE. -->
+
+# Checklist · Build and check one section
+
+Pull this up for every section of every build, and whenever a part is checked on its own. Work down it in order; don't skip a line because the section looks simple. The source map from the first pass says which parts, format and example each section uses.
+
+## 1 · Before building: get the sources
+- [ ] **Format** for this theme and device: the Organisms Hero or Contact copy, or the segment type and its values from the Organisms frame (fill, stroke, padding, header → content gap, alignment). Frame and text disagree → the frame wins, `⚑ For Akash`.
+- [ ] **Must parts**, each in its variant: component set and variant node id (Theme, Size, State, Tone, Device, options such as Arrow Button = No), from the Parts index.
+- [ ] **Example** section, if one fits: how the parts sit inside the format. A guide only; never take a part from it.
+- [ ] **Card grid:** how many cards, and how many columns (Organisms › Card grids). A count that doesn't fit was asked in the first pass.
+- [ ] **Content** from the content source: every text, icon, image, in order, and the decisions approved for this section.
+
+## 2 · Build
+- [ ] Clone the Format into the frame; detach its linked instances (icon drawings stay linked).
+- [ ] Clone each Must part from its component variant, detach it, keep its names. Never rebuild a part by hand, never take it from an Example.
+- [ ] Lay the parts out as the Example and the card grid say.
+- [ ] Pour in the content: texts by slot (the text style stays), icon drawings into the Icon's Glyph, images. Duplicate a card from the same row for extra cards.
+- [ ] Change nothing else: no sizes, styles, paddings, gaps or colours by hand. If the content doesn't fit, it goes in the report.
+- [ ] Section name: `Vertical Segment <type> - <Content> Section` (template) or `Section - <Content>` (library translation).
+
+## 3 · Compare (`scripts/compare.js`)
+- [ ] `spec` against each Must part's variant: **0 differences** (apart from width set by the row, or values the user approved).
+- [ ] `spec` against the Format, depth 1: every difference listed as the user's call.
+- [ ] `fit` on the section:
+  - overflow and content box: 0;
+  - side-by-side cards: matching layers at the same y, same line counts where it shows (tags, stats, titles);
+  - text: no forced breaks on Mobile, no double spaces, no one-word lines;
+  - fractions on fixed sizes: 0;
+  - hygiene: no styles from another file, no variables, no strokes in layout, no linked instances except icon drawings, no text without a style, no raw fills.
+- [ ] `copy` against the content source: nothing missing; anything added has a yes; case changes follow the rules (sentence case, proper nouns).
+
+## 4 · Look
+- [ ] Screenshot the section next to its Format or Example (library translation: next to the original). List what you see that differs: colour, alignment, wrapping, spacing, icons, anything that looks off. Each item gets a layer link.
+
+## 5 · Log
+- [ ] Progress line: `✓ <Section> · <parts> · <layers> · compare <differences left>`.
+- [ ] Anything left open goes into the report in its section's block, with the compare line or the screenshot that shows it.
+
+## Checking a part on its own
+Run part 3 for that part only: `spec` against its component variant (0 differences), then `fit`. Then part 4 with the component beside it.
