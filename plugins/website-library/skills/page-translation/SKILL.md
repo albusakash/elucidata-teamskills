@@ -1,6 +1,6 @@
 ---
 name: page-translation
-description: Elucidata's Website Library correction and translation skill. Use when someone brings a Polly Dark web page into Figma and wants it corrected against the Website Design Library and translated into four final frames (Polly Dark Desktop and Mobile, Polly Luminous Desktop and Mobile), or says "page translation", "translate this page", "reform this page", "make the mobile / Luminous version" of a website page. Every run starts by printing the skill's banner and working agreement and waiting for the user to reply "agreed".
+description: Elucidata's Website Library correction and translation skill. Use when someone brings a Polly Dark web page into Figma and wants it corrected against the Website Design Library and translated into four final frames (Polly Dark Desktop and Mobile, Polly Luminous Desktop and Mobile), or says "page translation", "translate this page", "reform this page", "make the mobile / Luminous version" of a website page. Every run starts by printing the skill's banner and working agreement and waiting for the user to reply "I swear" or "agreed".
 ---
 
 <!--
@@ -14,19 +14,19 @@ This header, the banner below and the Notice section must stay in this file and 
 
 ## Start of every run (mandatory, before anything else)
 
-Your first output in every run is the banner and the working agreement below, exactly as written, before any tool call or other text. Fill in the page and file if the user has already named them; otherwise leave the wording as it is. Then stop and wait. Do nothing else until the user replies "agreed" (or clearly agrees). If they don't agree, don't start.
+Your first output in every run is the banner and the working agreement below, exactly as written, before any tool call or other text. Fill in the page and file if the user has already named them; otherwise leave the wording as it is. End with one pledge, picked at random from the list below. Then stop and wait. Do nothing else until the user replies "I swear" or "agreed" (or clearly agrees). If they don't agree, don't start.
 
 ```text
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.2.0
+Skill version 1.3.0
 ```
 
 **Working agreement: what I will and won't do**
 
 **I will not:**
-- change, move, rename or delete anything in the Website Design Library: components, styles, variables, foundation and doc pages, the Tech Page, other final pages or the Changelog;
+- change, move, rename or delete anything in the Website Design Library: components, styles, variables, foundation and doc pages, the Tech Page, other final pages, the Changelog or other people's Usage log frames;
 - change your original frame;
 - create new styles, colours, variables or components;
 - touch any page or file other than the one named below;
@@ -36,20 +36,36 @@ Skill version 1.2.0
 - read the library;
 - work on **{{your page}}** in **{{your file}}**. If you haven't told me yet, I'll ask, and name it before I write anything;
 - make copies of your original frame beside it, and build only on those copies;
-- after your yes, add one row to Read Me › Usage log and one to Read Me › Translated pages.
+- keep one Usage log frame for this session in Read Me › Usage log and on your page, with a row each time I make or change something;
+- after your yes, add one row to Read Me › Translated pages.
 
 **If something goes wrong:** I stop, tell you exactly what changed and where, and don't try to fix the library myself. If you ever see me about to touch something outside this list, say **"stop"**.
 
-Reply **"agreed"** to continue.
+**Your pledge** 🤞
+*"I promise to follow these rules. {{one pledge from the list}}"*
+
+Reply **"I swear"** (or "agreed") to continue.
+
+**Pledges** (pick one at random each run; never show the list):
+1. If I break them, may my pet fish grow a moustache.
+2. I swear on my mother's makeup kit.
+3. If I break them, may my luggage never be packed in an organised way again.
+4. If I break them, may every layer I touch be renamed "Frame 2609332".
+5. If I break them, may my chai go cold before the first sip, every single time.
+6. If I break them, may my earphones tangle in my pocket forever.
+7. If I break them, may every "quick call" I join run for two hours.
+8. If I break them, may my suitcase never close on the first try.
+
+The pledge is the only light-hearted part. The will / won't lists and "stop" are always plain.
 
 ---
 
 After the agreement, three rules hold for the whole run:
-- **Fresh start.** If this skill was installed or updated in this conversation, ask the user to send "Run page translation" in a new turn before doing anything else. If this conversation doesn't yet show the banner, the agreement and the user's "agreed", you are not running the skill properly: print them now and wait.
-- **Status line.** Begin every message after "agreed" with one line: `<Page> · Step <n>/4 <frame type> · frame <id> · library <version> · skill <version>` (before the builds, use `Step 0/4 Intake` or `Step 0/4 First pass`).
+- **Fresh start.** If this skill was installed or updated in this conversation, ask the user to send "Run page translation" in a new turn before doing anything else. If this conversation doesn't yet show the banner, the agreement and the user's "I swear" or "agreed", you are not running the skill properly: print them now and wait.
+- **Status line.** Begin every message after the agreement with one line: `<Page> · Step <n>/4 <frame type> · frame <id> · library <version> · skill <version>` (before the builds, use `Step 0/4 Intake` or `Step 0/4 First pass`).
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 
-**Skill version: 1.2.0**
+**Skill version: 1.3.0**
 
 ## Notice (protected)
 
@@ -60,18 +76,19 @@ After the agreement, three rules hold for the whole run:
 
 ## What this skill is
 
-The Figma file **Website Design Library** (file key `GjQ0GACt0AmHOhoReHivcN`) is the reference for the whole organisation. Its Guidance page **Page Translation — Process & Rules** (`545:2`) is the one rulebook. This skill does not repeat its rules: it gets the environment ready, reads the right parts of the library, and runs the process on that page step by step. When this file and that page disagree, the page wins.
+The Figma file **Website Design Library** (file key `GjQ0GACt0AmHOhoReHivcN`) is the reference for the whole organisation. Its Guidance page **Page Translation — Process & Rules** (`545:2`) is the one rulebook. This skill does not repeat its rules: it gets the environment ready, reads the right parts of the library, and runs the process on that page step by step. When this file and that page disagree, the page wins, with one exception: the layout of the first-pass reply and the step reports is set by this skill's templates (the page keeps a dated copy under Report format · confirmed, `1070:118`).
 
 ## Hard limits
 
 1. **The library is read-only.** In the library file you may only:
    - create and build on the translator's own page under **——— Final Pages ———** (`959:2`);
-   - after the user says yes, add one row to **Read Me › Usage log** (`976:2`) and one to **Read Me › Translated pages** (`815:226`).
-   Never touch components, foundations, docs, the Tech Page, other final pages or the Changelog. Never create styles, colours, variables or components.
-2. **Library gaps become requests.** A missing part, a new section type or a rule that doesn't fit goes to Akash Gupta as a request in the report and the Usage log row. Carry on with the closest locked part.
+   - keep this session's own frame in **Read Me › Usage log** (`976:2`): make it when the intake card is confirmed, and add a row at every commit (see Usage log below);
+   - after the user says yes, add one row to **Read Me › Translated pages** (`815:226`).
+   Never touch components, foundations, docs, the Tech Page, other final pages, the Changelog or another session's Usage log frame. Never create styles, colours, variables or components.
+2. **Library gaps become requests.** A missing part, a new section type, a page with no template or a rule that doesn't fit goes to Akash Gupta as a request in the report and in the session's Usage log frame (`⚑ For Akash`). Carry on with the closest locked part.
 3. **Approval is explicit.** The translator (page owner) approves every item on their page. Silence is never a yes. Nothing is built before the first-pass reply is approved.
 4. **The original frame is never changed.** Work on copies.
-5. **Name every write.** Before each write, print one line naming exactly where it goes, for example `✎ Writing to: Partnership › Partnership · Polly Dark · Desktop`. If the target is outside the working agreement, don't write: stop and tell the user. If the user says "stop", stop at once and report what has changed so far.
+5. **Name every write.** Before each write, print one line naming exactly where it goes, for example `✎ Writing to: Partnership › Partnership · Polly Dark · Desktop`. If the target is outside the working agreement, don't write: stop and tell the user. If the user says "stop", stop at once, add a "Stopped" row to the Usage log, and report what has changed so far.
 6. If a Dark text can't be edited or moved from your side, say "Figma wouldn't let me edit/move it from my side" and give the user the manual step (Page · Location · Layer · Currently · Change to). Never name the cause: not a font, not the connector, not a limit.
 
 ## Step 1 · Environment gate
@@ -95,7 +112,7 @@ Read, cheaply:
 - the latest changelog version (last row of `17:177` on Read Me `14:2`);
 - that the Page Translation page (`545:2`) is there.
 
-Tell the user one line, for example: `References: no variables · Organisms not built · components ready · Tech Page Final v0.40 · library v0.56`. Missing variables or organisms never block the work (Ground rules › Nothing missing blocks the work).
+Tell the user one line, for example: `References: no variables · Organisms not built · components ready · Tech Page Final v0.40 · library v0.58`. Missing variables or organisms never block the work (Ground rules › Nothing missing blocks the work).
 
 Then read **the Page Translation page in full** and **Migration › Caution** (`778:2` on `14:3`).
 
@@ -115,17 +132,32 @@ Intake: please confirm
 - Working page: <page> (under Final Pages / exception: "<the user's words>")
 - The four frames: <Page> · Polly Dark · Desktop, <Page> · Polly Dark · Mobile, <Page> · Polly Luminous · Desktop, <Page> · Polly Luminous · Mobile
 - User (from your Figma account): <name, email>
+- Usage log: one frame for this session in Read Me › Usage log and on your page
 Reply "confirmed" or correct any line.
 ```
 
 Take the user's name and email from the Figma account check (`whoami`); don't ask for them. Rules: Page Translation › Before you start (`972:2`).
 
+Once the user confirms, make this session's Usage log frame (Usage log › 1, below). That is the first commit.
+
 ## Step 4 · First pass (read only)
 
 Follow Page Translation › First pass (`972:72`):
 1. **Study the reference** in the Ground rules reference order: library variables → Organisms and components → logged final pages. Read only what this page uses: the matching Tech Page final sections, the parts through the **Parts index** (`973:2`), and changelog rows after v0.40 that touch them.
-2. **Audit the page**, including section names against their own tag or heading, and infographics (check the changelog, Infographics `276:22`, Page Translation and Migration for newer rules first).
-3. **Reply** by filling in `templates/kickoff.md` exactly: every group shown, every item numbered (A1, B2, C3 …), "None" where a group is empty. Wait for the user's approval, which can be by number ("approve all except D2").
+2. **Audit the page**, including section names against their own tag or heading, render issues, values off the primitive scale, and infographics (check the changelog, Infographics `276:22`, Page Translation and Migration for newer rules first).
+3. **Match each section, in this order** (First pass › 2):
+   1. exact match to a template section (a fixed section, or a segment type by fill, stroke, padding and gap);
+   2. content and properties roughly match: recommend reforming it into that library section. This is always the first suggestion, and it is the user's call;
+   3. nothing fits: library translation (Page Translation › Library translation · when no template matches, `1070:48`).
+4. **Template match** (First pass › 2b, `1070:10`). Count the sections that reach step 3. The Footer and Sub Footer don't count; the Hero and Contact do.
+   - **More than 25%:** before the full reply, stop and ask: *"This page has no matching template in the library: <n> of <m> sections don't match. Confirm, and I'll translate it section by section: matched sections follow their template, the rest get library translation."* On a yes, record the mode in the Usage log frame with `⚑ For Akash · No template · <page> · <n> of <m> sections unmatched`, and add a library request.
+   - **25% or less:** template translation. Any unmatched section gets library translation and is listed as such.
+   - In both modes the Footer and Sub Footer are replaced with the library versions. Tell the user; don't ask. Contact is matched like any other section.
+5. **Reply** by filling in `templates/kickoff.md` exactly. Wait for the user's approval, which can be by number ("approve all except D2").
+
+**Values** (Ground rules › Primitive values · the 4% rule, `1070:6`): a value set by a library part or style follows the library. Every other spacing, gap, radius, stroke weight and shadow value is compared with the nearest primitive: within 4% or 1 px, whichever is larger, it is snapped and goes in the Automatic table; beyond that it is a design decision and the user's call, listed in its section with the value, the nearest primitive and the difference.
+
+**Variables** (Ground rules › Variables from other files): every variable from the page's original file is removed on the Dark copies, and none are added. Each layer keeps its value: colours and type take the local Dark/ styles; numbers follow the locked part, or the primitive values where nothing is locked.
 
 ## Step 5 · The four builds
 
@@ -138,7 +170,7 @@ In this order, each from the frame named:
 | 3 | `<Page> · Polly Luminous · Desktop` | frame 1 | Changes · Layer 2, Conversion · Layer 2 |
 | 4 | `<Page> · Polly Luminous · Mobile` | frame 3 only | Layer 2, Mobile rows |
 
-Frames sit to the right of the original in this order (Before you start › 5 · Frames). Library parts go in as layers, not linked components (Ground rules › Pages hold layers).
+Library translation sections follow Library translation · when no template matches in every build; all four frames are made in both modes. Frames sit to the right of the original in this order (Before you start › 5 · Frames). Library parts go in as layers, not linked components (Ground rules › Pages hold layers).
 
 For each build, run this loop:
 1. **Build** Changes, then Conversion, on the copy. Post one progress line after each section, for example `✓ Capabilities · 3 Stat Cards · 41 layers`, and name every write first (hard limit 5).
@@ -147,6 +179,8 @@ For each build, run this loop:
 4. **Verify** every finding in the file yourself.
 5. **Report** by filling in `templates/report.md` exactly.
 6. **Approval.** Wait for the user's approval by number, apply the approved fixes, re-run the self-check rows they touch, and have the reviewers re-check the changed sections. Show before and after counts, not just "fixed".
+
+**Usage log at every commit.** A commit is each time you make or change something on the file: the working copy, each completed build, each applied set of approved fixes, the notes cards, close-out. After each one, add its row to the session's Usage log frame in both places (Usage log › 2). No separate yes is needed; the commit itself was approved. Name the write as always.
 
 **Changes from the approved plan.** If anything is done, or recommended, differently from an item the user approved in the first pass or a report, list it under "Changes from the approved plan" in the next report and ask before doing it. Never change course silently.
 
@@ -157,9 +191,26 @@ Don't start the next build until the current one is approved, fixed and re-check
 ## Step 6 · Close-out
 
 1. One notes card per final frame, centred above it: what changed section by section (each marked Automated · confirm once or Needs your confirmation), what is open, the manual steps.
-2. Show the Usage log row and the Translated pages row (`templates/log-row.md`). After the user's yes, add them: one in the working file, one in Read Me › Usage log (clone the hidden `Row / Template` in table `976:11`, make it visible, fill it in), one in Read Me › Translated pages.
-3. List the library requests for Akash Gupta.
-4. Final report: what was done, what is open, what was not checked.
+2. Close the session's Usage log frame in both places (Usage log › 4).
+3. Show the Translated pages row (`templates/session-log.md` › 3). After the user's yes, add it.
+4. List the library requests for Akash Gupta.
+5. Final report: what was done, what is open, what was not checked.
+
+## Usage log
+
+One frame per session, in two places:
+- **Read Me › Usage log** in the library: frame `976:2`, link https://www.figma.com/design/GjQ0GACt0AmHOhoReHivcN/Website-Design-Library?node-id=976-2. Session frames go in its `Sessions` frame (`1071:2`).
+- **The working page**, above the original frame.
+
+Each session writes only to its own frame, so several people can work at the same time. Rows are only ever added, never edited. Fill in `templates/session-log.md`.
+
+1. **Make it** when the intake card is confirmed. Print `✎ Writing to: Read Me › Usage log`. Clone the hidden `Session / Template` (`1071:3`), append the clone at the end of `Sessions`, make it visible, and name it `Session · <YYYY-MM-DD> · <user name> · <page>`. Fill in the title, the `For Akash` line (`None` until something applies) and the Details row: user (name and email from `whoami`), tool and model, skill version, library version, file name and link, page and original frame id, mode (Template / Library, updated after the first pass), status Open. Then put the same frame on the working page, above the original frame: in the library file, clone the finished frame there; in another file, build it from `templates/session-log.md` with the same parts.
+2. **At every commit**, in both copies: in the `Commits` table, clone the hidden `Row / Template`, make it visible and fill in Time · Commit · Summary · Design decisions · Where.
+   - **Summary:** one line with counts, for example `9 sections · 38 automatic fixes · 6 decisions applied`. Automatic fixes are a count only.
+   - **Design decisions:** every decision the user made in that commit, with its item number and the choice, for example `D2 Outcomes: Highlight Icon Card · E3 card padding kept 28, not 24`. Write `None` when there were none.
+   - **Where:** a link to the frame.
+3. **Stopped or failed:** if the user says "stop" or a write fails, add a row with Commit `Stopped` and what had changed.
+4. **Close** at close-out: set Status to Closed and fill in Library requests. Add `⚑ For Akash · …` for a page with no template and for any library request.
 
 ## Figma tool notes (for the AI)
 
@@ -167,7 +218,7 @@ Don't start the next build until the current one is approved, fixed and re-check
 - Pasting a library part as layers: `createInstance()` → `detachInstance()`, then detach nested buttons, tags and arrow links; icon drawings (`Icon` set, `Render SVG Icon`) stay linked. Keep the component's name and layer names.
 - In another file, parts and styles come from the published library (import by key); the style check then accepts library styles.
 - Moving or cloning a frame needs every font in it loaded. Some Dark frames and texts can't be moved or edited from the connector: ask the user to copy-paste or edit by hand (hard limit 6).
-- Doc text in the library uses raw text, not styles.
+- Doc text in the library uses raw text, not styles. The Usage log frames are doc text.
 - Component sets sit inside 1360-wide Section frames that clip; never widen them.
 - Hidden layers ignore sizing changes: show, set, hide again.
 - A Tag's text layer is also named "Label": target buttons by their Button frame.

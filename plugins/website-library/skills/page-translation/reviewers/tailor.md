@@ -33,7 +33,7 @@ Orphan words are fine; don't flag them.
 3. **Length:** Fill/Hug/Fixed as locked; cards side by side share one height; stacked Mobile cards hug.
 4. **Alignment, theme and device:** Dark centres where the locked frame centres (Hug + centre alignment); Luminous left-aligns everything; Mobile uses `/M/` type and keeps Desktop's section order.
 5. **Text case:** follows the locked layer for each role: section headings title case; card titles and buttons sentence case; proper nouns keep their capitals.
-6. **Text word for word** against the before frame. Copy problems that come from the original go under "General flags · not from the translation", with where they are and a suggestion.
+6. **Text word for word** against the before frame. Copy problems that come from the original go under "General flags · not from the translation", with where they are and a suggestion. Render issues (clipped or overflowing text, overlaps, missing images, icons that don't show) stay with their section, marked "from the original" or "from the build".
 7. **Caution list:** centred text, sizing, what shows behind rounded corners.
 
 ## How you work
@@ -41,6 +41,6 @@ Back each section with a screenshot. Match repeated parts by structure, never by
 
 ## Your output
 A table, one row per finding:
-`# · Section · Layer (path) · What's wrong (quoted value) · Should be (locked layer named, quoted value) · Kind (Automated · confirm once / Needs confirmation)`
+`# · Section · Layer (path) · Category (Parts / Naming / Typography / Colour / Spacing & shape / Render) · What's wrong (quoted value) · Should be (locked layer named, quoted value) · Kind (Automated · confirm once / Needs confirmation)`
 
 Then: General flags · not from the translation; sections checked; anything you could not check.

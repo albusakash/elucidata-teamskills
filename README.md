@@ -41,18 +41,21 @@ Then restart Claude Code.
 Codex uses the same skill format. Copy the folder `plugins/website-library/skills/page-translation` into Codex's skills folder, keeping the folder name. Check the Codex documentation for that folder's location on your machine. Add the Figma MCP server to Codex as well. To update, pull this repository and copy the folder again.
 
 ## How a run goes
-1. The banner, then the environment checks: tools, Figma sign-in, library access, edit access, skill version.
+1. The banner and the working agreement, ending with a light-hearted pledge (reply "I swear"), then the environment checks: tools, Figma sign-in, library access, edit access, skill version.
 2. You make a page named after the website page (under ——— Final Pages ——— in the library) and paste the original frame at the far left. The AI shows an intake card (page name, frames, your name from Figma) for you to confirm.
-3. A read-only first pass: what your page has, then Step 1 in five groups (Automated, Library matches, Section names, Outside the library, Infographics). Nothing is built until you say yes.
+3. A read-only first pass. Each section is matched to a library template, reformed into the closest library section, or (when nothing fits) given library translation; if more than 25% of sections have no template, the AI asks you first. The reply has an overview and outline, one Automatic table, Icons, Infographics, then one block per page section with only the items that need your call, and all open questions repeated at the end. Nothing is built until you say yes.
 4. Four builds: Dark Desktop, Dark Mobile, Luminous Desktop, Luminous Mobile. Each one is reviewed by The Librarian and The Tailor, checked again by the AI, and approved by you.
-5. Close-out: one notes card above each frame, a Usage log row and a Translated pages row (after your yes), and any library requests for Akash Gupta.
+5. Close-out: one notes card above each frame, the session's Usage log frame closed, a Translated pages row (after your yes), and any library requests for Akash Gupta.
 
-The library itself is read-only: the AI only works on your page and adds the two log rows.
+Throughout the run the AI keeps one Usage log frame for your session in Read Me › Usage log and on your page, with a row each time it makes or changes something and every design decision you made.
+
+The library itself is read-only: the AI only works on your page, its own Usage log frame, and the Translated pages row.
 
 ## Releasing a new version (owner)
 1. Change the files and raise `version` in `plugins/website-library/.claude-plugin/plugin.json`, in `.claude-plugin/marketplace.json`, and in `SKILL.md` (the "Skill version" lines and the banner).
 2. Run `claude plugin validate .` and push.
 3. Change **Read Me › Usage log › Current skill version** in the library (node `976:9`) to the new version, so running copies ask to update.
+4. If the report or reply format changed, replace the dated copy on Page Translation › Report format · confirmed and add a changelog row.
 
 ## Contents
 ```text
@@ -67,7 +70,7 @@ plugins/website-library/
     templates/kickoff.md
     templates/self-check.md
     templates/report.md
-    templates/log-row.md
+    templates/session-log.md
 NOTICE
 README.md
 ```

@@ -2,54 +2,86 @@
 
 # Template · Step report
 
-Use after each build, once the self-check is done, both reviewers have reported and you have checked every finding in the file. Format: Page Translation › AI review › 12 · Report. Fill in every part, in order; write "None" for an empty part. A summary or an "area" table never replaces the change list. Every finding quotes its values and links to its layer in Figma. Always say which page and frames the review ran on.
+Use after each build, once the self-check is done, both reviewers have reported and you have checked every finding in the file. Fill in every part, in order; write "None" for an empty part. The format is the confirmed one (Page Translation › Report format · confirmed `1070:118`; AI review › 12). A summary or an "area" table never replaces it. Every finding quotes its values and links to its layer in Figma. Always say which page and frames the review ran on.
+
+**Numbering rule:** the status line, Overview, Outline and closing parts are not numbered. Blocks take letters: A Automatic, B Icons, C Infographics, then the page's sections from D in page order, then General flags. Issues take numbers inside their block (A1, B2, D3 …). Sort every reviewer finding into its block and category.
 
 ---
 
 `{{Page}} · Step {{n}}/4 {{frame type}} · frame {{id}} · library {{version}} · skill {{version}}`
 
-**1 · Header**
-{{Page}} · Step {{n}}: {{before frame}} → {{after frame}} · compared with {{Tech Page final frame}} · library {{version}} · {{date}}
+### Overview
+- **Step:** {{Page}} · Step {{n}}: {{before frame}} → {{after frame}} · compared with {{Tech Page final frame}} · library {{version}} · {{date}}
+- **Mode:** {{Template translation / Library translation for sections: …}}
+- **Checked:** {{layers checked}} layers, {{matched}} matched
+- **Totals:** {{n}} automatic · {{n}} need your call · by category: Parts {{n}} · Naming {{n}} · Typography {{n}} · Colour {{n}} · Spacing & shape {{n}} · Render {{n}}
+- **Builder self-check:** {{n}} of 11 rows pass
 
-**2 · Summary**
-{{layers checked}} layers checked, {{matched}} matched · findings: {{n}} Automated · confirm once, {{n}} Needs your confirmation, {{n}} Outside the library · self-check: {{n}} of 10 rows pass
+### Outline
 
-**3 · Builder self-check**
+| Block | Section (by content) | Parts | Naming | Type | Colour | Spacing & shape | Render |
+|---|---|---|---|---|---|---|---|
+| D | {{Hero}} | {{n or –}} | | | | | |
+
+### A · Automatic · one yes for the whole table
+
+| # | Section | Layer (link) | Category | Now → Becomes | Rule |
+|---|---|---|---|---|---|
+| A1 | {{section}} | {{layer}} | {{category}} | {{quoted value}} → {{quoted value}} | {{locked layer named, or Page Translation rule}} |
+
+### B · Icons
+- B1 {{section}} · {{layer (link)}} · {{what's wrong, quoted}} → {{should be, locked layer named}}. *Recommended:* {{answer}}.
+
+### C · Infographics
+- C1 {{section}} · {{infographic}} · {{what's wrong, quoted}} → {{should be}}. *Recommended:* {{answer}}.
+
+### D · {{Section name, by content}}
+Only the items that need your call, grouped in this order; leave out empty categories. A section with nothing to decide is one line: `E · {{Section}} · nothing to decide`.
+
+**Parts** · **Naming** · **Typography** · **Colour** · **Spacing & shape** (padding, gap, width, Fill/Hug, alignment, radius, stroke weight, shadows) · **Render** (from your original / from the build)
+- D1 {{layer (link)}} · {{what's wrong, quoted}} → {{should be: locked layer named and quoted, or nearest primitive and difference %}}. *Recommended:* {{answer}}.
+
+### E, F … · one block per remaining section, in page order
+
+### Closing parts
+
+**Builder self-check**
 The `templates/self-check.md` table, with both columns filled in.
 
-**4 · Change list** (per frame; one row per finding)
+**Bindings changed**
+Styles attached: {{n}} · styles from another file swapped: {{n}} · variables from the original file removed: {{n}} · left: {{n}} (should be 0) · variables added: {{n}}
 
-| # | Section | Layer (link) | What's wrong (quoted value) | Should be (locked layer named, quoted value) | Kind |
-|---|---|---|---|---|---|
-| 1 | | | | | |
+**Changes from the approved plan** (each one needs your yes)
+- {{item number}}: approved "{{what was approved}}" → now {{what was done or is recommended}}, because {{reason}}.
 
-**5 · Changes from the approved plan** (each one needs your yes)
-- P1 {{approved item number}}: approved "{{what was approved}}" → now {{what was done or is recommended}}, because {{reason}}.
-
-**6 · Bindings changed**
-Styles attached: {{n}} · styles from another file swapped: {{n}} · typography variables replaced by text styles: {{n}} · other variables removed: {{n}} (should be 0) · variables added: {{n}}
-
-**7 · Needs your call**
-- N1 {{item}}. *Recommended:* {{answer}}.
-
-**8 · Wrong findings and why**
+**Wrong findings and why**
 - {{reviewer · finding · what is actually true · why it was wrong}}
 
-**9 · Missed by reviewers**
-- {{what you found yourself}}
+**Missed by reviewers**
+- {{item number · what you found yourself}}
 
-**10 · General flags · not from the translation**
-- {{where in the original · why · suggestion}}
-
-**11 · Your steps** (things only you can do in Figma; always this table)
+**Your steps** (things only you can do in Figma; always this table)
 
 | Page | Location | Layer (link) | Currently | Change to |
 |---|---|---|---|---|
 
-**12 · Not checked**
+**Not checked**
 - {{and why}}
 
 **Library requests for Akash Gupta**
 - {{what is missing · where it came up · what was used meanwhile}}
 
-**Reply with:** "approve all", or "approve all except {{numbers}}". Nothing is applied without your yes. After the fixes I re-run the self-check rows they touch and show before and after counts.
+### {{Next letter}} · General flags · not from the translation
+Copy in your original; never mixed into the sections.
+- {{letter}}1 {{section}} · {{where in the original}} · {{why}} · {{suggestion}}
+
+### Questions waiting for you
+Every question above, restated in full so it is clear on its own.
+
+**Blocking** (I can't go on until you answer)
+- {{item number}} · {{the full question}} *Recommended:* {{answer}}.
+
+**Open** (can wait)
+- {{item number}} · {{the full question}} *Recommended:* {{answer}}.
+
+**Reply with:** "approve all", or "approve all except {{numbers}}". Nothing is applied without your yes. After the fixes I re-run the self-check rows they touch, show before and after counts, and add the commit to your Usage log frame.

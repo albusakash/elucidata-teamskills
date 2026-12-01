@@ -2,51 +2,62 @@
 
 # Template · First-pass reply
 
-Use after the first pass (Page Translation › First pass `972:72`), once the intake card is confirmed. One message, every part, in this order. Start with the status line. Number every item with its group letter (A1, A2, B1 …) so the user can approve by number. Write "None" under any group that's empty. Every item in B (near matches), C (✗ rows), D and E gets a recommended answer. Nothing is built until the user replies. This template is never replaced by a summary.
+Use after the first pass (Page Translation › First pass `972:72`), once the intake card is confirmed and, for a page with no template, the user has confirmed the mode. One message, every part, in this order. The format is the confirmed one (Page Translation › Report format · confirmed `1070:118`).
+
+**Numbering rule:** the status line, Overview, Outline and closing parts are not numbered. Blocks take letters: A Automatic, B Icons, C Infographics, then the page's sections from D in page order, then General flags. Issues take numbers inside their block (A1, B2, D3 …), so the user can approve by number. Write "None" for an empty block. Every item that needs the user's call has a recommended answer. Nothing is built until the user replies. This template is never replaced by a summary.
 
 ---
 
 `{{Page}} · Step 0/4 First pass · frame {{original id}} · library {{version}} · skill {{version}}`
 
-**References used:** {{library version}} · {{library variables: yes / none, so binding is skipped}} · {{Organisms: built / not built, so the components are the reference}} · Tech Page Final · v0.40 · changelog rows after v0.40 that touch this page: {{list, or None}}
+### Overview
+- **Mode:** {{Template translation, against Tech Page Final · v0.40 / Library translation, section by section: {{n}} of {{m}} sections have no template}}
+- **References used:** {{library version}} · {{library variables: yes / none, so binding is skipped}} · {{Organisms: built / not built, so the components are the reference}} · Tech Page Final · v0.40 · changelog rows after v0.40 that touch this page: {{list, or None}}
+- **Your page now:** **{{frame name}}** · {{width × height}} · {{n}} sections · from its old file: {{styles (count), variables (layers), components}}
+- **Totals:** {{n}} automatic · {{n}} need your call · by category: Parts {{n}} · Naming {{n}} · Typography {{n}} · Colour {{n}} · Spacing & shape {{n}} · Render {{n}}
+- **Footer and Sub Footer:** replaced with the library versions (not a question).
 
-### What your page has now
-**{{frame name}}** · {{width × height}} · {{n}} sections
+### Outline
 
-| # | Section | What's in it |
-|---|---|---|
-| 1 | {{name (type)}} | {{parts, heading level}} |
+| Block | Section (by content) | Match | Parts | Naming | Type | Colour | Spacing & shape | Render |
+|---|---|---|---|---|---|---|---|---|
+| D | {{Hero}} | {{exact / reform into <library section> / library translation}} | {{n or –}} | | | | | |
 
-{{What it carries from its old file: styles (count), variables (layers), components. Missing sections aren't flagged.}}
+### A · Automatic · one yes for the whole table
 
-### Step 1 · Polly Dark Desktop: what will change
+| # | Section | Layer (link) | Category | Now → Becomes | Rule |
+|---|---|---|---|---|---|
+| A1 | {{section}} | {{layer}} | {{category}} | {{quoted value}} → {{quoted value}} | {{Page Translation rule, or locked layer named}} |
 
-**A · Automated · one yes for the whole list**
-- A1 {{change}} · {{where}} · {{count}}
-- A2 …
+(Covers, where they apply: strokes out of layout, Section Header format, buttons and their mapping, styles from another file swapped, variables from the original file removed, text styles by slot, card symmetry, rounding, values within 4% or 1 px of a primitive, heading levels checked, icons and infographics.)
 
-(Covers, where they apply: strokes out of layout, Section Header format, buttons and their mapping, styles from another file swapped, text styles by slot, card symmetry, rounding, heading levels checked.)
+### B · Icons
+- B1 {{section}} · {{icon item}} · {{what and why}}. *Recommended:* {{answer}}.
 
-**B · Matching to the library** (pasted as layers, library layer names)
-- B1 {{section › parts}} → {{library part}} · {{exact / near match: what differs}} · {{near: *Recommended:* …}}
-
-**C · Section names** (types checked against the Tech Page final: A = BG 2, no stroke · B = BG 1, top and bottom hairlines · C = BG 1, no stroke)
-
-| # | Now | Becomes | Name against tag or heading |
-|---|---|---|---|
-| C1 | {{current}} | Vertical Segment {{type}} - {{Content}} Section | {{✓ / ✗ *Recommended:* …}} |
-
-A short form of the tag is fine; flag only a different word.
-
-**D · Outside the library: needs your call**
-- D1 {{item}}: {{what and why}}. *Recommended:* {{answer}}.
-
-**E · Infographics: please confirm**
+### C · Infographics
 What I checked: {{changelog rows, Infographics page, Read Me › Parked, Page Translation, Migration}}. Result: {{what the library covers today}}.
-- E1 {{infographic}}: {{library part, or kept as drawn (names tidied, styles swapped)}}. *Recommended:* {{answer}}.
+- C1 {{section}} · {{infographic}}: {{library part, or kept as drawn (names tidied, styles swapped)}}. *Recommended:* {{answer}}.
 
-**G · General flags · not from the translation** (copy in your original; never mixed into D)
-- G1 {{where in the original}} · {{what}} · {{suggestion}}
+### D · {{Section name, by content}} · {{match}}
+Only the items that need your call, grouped in this order; leave out empty categories. A section with nothing to decide is one line: `E · {{Section}} · nothing to decide`.
+
+**Parts**
+- D1 {{layer (link)}} · {{what it is now}} → {{library part}} · {{what differs}}. *Recommended:* {{answer}}.
+
+**Naming**
+- D2 section · "{{current name}}" → "{{Vertical Segment <type> - <Content> Section / Section - <Content>}}" · {{name against tag or heading}}. *Recommended:* {{answer}}.
+
+**Typography** · **Colour** · **Spacing & shape** (padding, gap, width, Fill/Hug, alignment, radius, stroke weight, shadows)
+- D3 {{layer (link)}} · {{quoted value}} → {{nearest primitive or library value}} ({{difference %}}) · design decision. *Recommended:* {{answer}}.
+
+**Render** (clipped or overflowing text, overlaps, missing images, icons that don't show)
+- D4 {{layer (link)}} · {{what}} · {{from your original / from the build}}. *Recommended:* {{answer}}.
+
+### E, F … · one block per remaining section, in page order
+
+### {{Next letter}} · General flags · not from the translation
+Copy in your original; never mixed into the sections.
+- {{letter}}1 {{section}} · {{where in the original}} · {{what}} · {{suggestion}}
 
 **Rulebook defaults changed:** {{anything recommended above that differs from a Page Translation rule, with the rule named, or None}}
 
@@ -57,4 +68,15 @@ Your page becomes four frames on **{{working page}}**, to the right of the origi
 3. **{{Page}} · Polly Luminous · Desktop**, from 1. I'll ask you then: {{always-ask items on this page}}.
 4. **{{Page}} · Polly Luminous · Mobile**, from 3.
 
-**Reply with:** "approve all", or "approve all except {{numbers}}" with your answers, for {{the items that need an answer}}.
+Your session's Usage log frame gets a row each time I make or change something.
+
+### Questions waiting for you
+Every question above, restated in full so it is clear on its own.
+
+**Blocking** (I can't build until you answer)
+- {{item number}} · {{the full question}} *Recommended:* {{answer}}.
+
+**Open** (can wait)
+- {{item number}} · {{the full question}} *Recommended:* {{answer}}.
+
+**Reply with:** "approve all" (A and every recommendation), or "approve all except {{numbers}}" with your answers.

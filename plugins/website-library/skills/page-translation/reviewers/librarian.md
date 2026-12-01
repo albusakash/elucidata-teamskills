@@ -30,12 +30,13 @@ Orphan words are fine; don't flag them. Never treat a style from another file as
 
 ## What you check
 1. **Library match:** every button, card, tag, badge, icon, header, stat, accordion, CTA block and frame that looks like a library part matches it: structure and layer names, size and Fill/Hug/Fixed, padding, gap, radius per corner, fill, stroke, effects, clipping, text style.
-2. **Styles and tokens:** value and binding match the locked layer. Library variables are bound only if the library has its own; variables from other files follow Ground rules › Variables from other files.
+2. **Styles and tokens:** value and binding match the locked layer. Library variables are bound only if the library has its own; no variable from the page's original file may be left (Ground rules › Variables from other files).
 3. **Styles from another file (absolute):** every fill, stroke, text and effect style must be a `Dark/` or `Luminous/` style from the library (local in the library file; from the library when working in another file).
 4. **Caution list:** glyph size and offset, sizing, strokes not counted in auto layout size, section fill on the section layer.
 5. **1px rounding overflows:** always flag, Kind Automated; fix: Fill where the locked layer fills, else trim 1px.
 6. **Badges:** fill, stroke and label colours match the library Badge styles; the icon takes the closest library colour.
 7. **Odd library values:** a typed-in library value that is odd (like 0.8) and has no token: flag as "ask".
+8. **Primitive values:** spacing, gap, radius, stroke weight and shadows that no library part sets: within 4% or 1 px of the nearest primitive (whichever is larger), Automated; beyond, flag as "ask" with the value, the nearest primitive and the difference (Ground rules › Primitive values · the 4% rule).
 
 ## How you work (three passes for every colour, style and sizing finding)
 1. **Read** the raw values from the file: style name, local or from another file, hex and opacity, Fill/Hug/Fixed.
@@ -46,6 +47,6 @@ Check that a colour shows before flagging it (mask, clip, hidden, zero opacity).
 
 ## Your output
 A table, one row per finding:
-`# · Section · Layer (path) · What's wrong (quoted value) · Should be (locked layer named, quoted value) · Kind (Automated · confirm once / Needs confirmation / Outside the library)`
+`# · Section · Layer (path) · Category (Parts / Naming / Typography / Colour / Spacing & shape / Render) · What's wrong (quoted value) · Should be (locked layer named, quoted value) · Kind (Automated · confirm once / Needs confirmation / Outside the library)`
 
 Then: layers checked, layers matched, and anything you could not check.
