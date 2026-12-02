@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.4.0
+Skill version 1.4.1
 ```
 
 **Working agreement: what I will and won't do**
@@ -66,7 +66,7 @@ After the agreement, four rules hold for the whole run:
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.4.0**
+**Skill version: 1.4.1**
 
 ## Notice (protected)
 

@@ -199,14 +199,13 @@ async function fit(root) {
     const fw = sizingH(n) === 'FIXED' && n.type !== 'TEXT' && Math.abs(n.width - Math.round(n.width)) > 0.01;
     const fh = sizingV(n) === 'FIXED' && n.type !== 'TEXT' && Math.abs(n.height - Math.round(n.height)) > 0.01;
     if ((fw || fh) && /FRAME|RECTANGLE|GROUP/.test(n.type)) out.fractions.push({ id: n.id, name: n.name, size: r2(n.width) + ' × ' + r2(n.height) });
-    // content box
+    // content box: measured by where each child actually sits (a "space between" row ignores its gap setting,
+    // so adding widths and gaps gives false overflows). A clipping parent hides its overflow, so it is skipped.
     if (isAL(n) && n.children.length) {
-      const kids = n.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE');
-      const box = n.width - n.paddingLeft - n.paddingRight;
-      if (n.layoutMode === 'VERTICAL') kids.forEach(c => { if (c.width > box + 0.5) out.overflow.push({ id: c.id, name: c.name, issue: 'wider than its parent\'s content box', width: r2(c.width), box: r2(box), parent: n.name }); });
-      if (n.layoutMode === 'HORIZONTAL' && n.layoutWrap !== 'WRAP') {
-        const total = kids.reduce((a, c) => a + c.width, 0) + n.itemSpacing * Math.max(0, kids.length - 1);
-        if (total > box + 0.5) out.overflow.push({ id: n.id, name: n.name, issue: 'row wider than its content box', width: r2(total), box: r2(box) });
+      if (!n.clipsContent) {
+        const kids = n.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE');
+        const left = n.paddingLeft - 0.5, right = n.width - n.paddingRight + 0.5;
+        kids.forEach(c => { if (c.x < left || c.x + c.width > right) out.overflow.push({ id: c.id, name: c.name, issue: 'past its parent\'s content box', spans: r2(c.x) + '–' + r2(c.x + c.width), box: r2(n.paddingLeft) + '–' + r2(n.width - n.paddingRight), parent: n.name }); });
       }
     } else if ('children' in n && n.type !== 'INSTANCE' && n.type !== 'GROUP' && !n.clipsContent) {
       n.children.filter(c => c.visible).forEach(c => { if (c.x < -0.5 || c.y < -0.5 || c.x + c.width > n.width + 0.5 || c.y + c.height > n.height + 0.5) out.overflow.push({ id: c.id, name: c.name, issue: 'outside its parent, not clipped', parent: n.name }); });
