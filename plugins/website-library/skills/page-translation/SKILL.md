@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.4.2
+Skill version 1.4.3
 ```
 
 **Working agreement: what I will and won't do**
@@ -66,7 +66,7 @@ After the agreement, four rules hold for the whole run:
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.4.2**
+**Skill version: 1.4.3**
 
 ## Notice (protected)
 
@@ -153,8 +153,8 @@ Once the user confirms, make this session's Usage log frame (Usage log › 1, be
 ## Step 4 · First pass (read only)
 
 Follow Page Translation › First pass (`972:72`):
-1. **Study the reference** in the Ground rules reference order: library variables → components and Organisms → logged final pages. Read only what this page uses: the parts through the **Parts index** (`973:2`), the Organisms formats and examples for its sections, and changelog rows after v0.40 that touch them.
-2. **Audit the page**, including section names against their own tag or heading, render issues, values off the primitive scale, and infographics (check the changelog, Infographics `276:22`, Page Translation and Migration for newer rules first). Run `scripts/compare.js` in mode `fit` on the original frame: its text list (forced breaks, double spaces, spaces before a break) feeds General flags, and its overflow list feeds Render, marked "from your original".
+1. **Study the reference** in the Ground rules reference order: library variables → components and Organisms → logged final pages. Read only what this page uses: the parts through the **Parts index** (`973:2`), the Organisms formats and examples for its sections, and changelog rows after v0.40 that touch them. When the page has icons or names a product, also read Iconography (`14:10`, `Doc / Iconography` `1207:3`): the Glyph and locked drawing sizes, the 10% rule, the Stroke row and the product marks.
+2. **Audit the page**, including section names against their own tag or heading, render issues, values off the primitive scale, and infographics (check the changelog, Infographics `276:22`, Page Translation and Migration for newer rules first). Run `scripts/compare.js` in mode `fit` on the original frame: its text list (forced breaks, double spaces, spaces before a break) feeds General flags, and its overflow list feeds Render, marked "from your original". Icons: check (a) a label that names a product (Polly, Polly KG, Polly Scout, Polly Xtract, Polly Pipelines, Omix, Polly Lens) with another icon beside it, and (b) drawings more than 10% off the locked drawing size for their slot that will be scaled and have lines. Both go in the reply under B · Icons, never decided: (a) as a question, recommending the product's mark from Iconography › Product icons; (b) listed, with the note that their line weight is your call and is asked after the build's reviews (a sample review is suggested then, and made only if you confirm).
 3. **Match each section, in this order** (First pass › 2):
    1. exact match to a template section (a fixed section, or a segment type by fill, stroke, padding and gap);
    2. content and properties roughly match: recommend reforming it into that library section. This is always the first suggestion, and it is the user's call;
@@ -202,13 +202,13 @@ For each build, run this loop:
 
 **Changes from the approved plan.** If anything is done, or recommended, differently from an item the user approved in the first pass or a report, list it under "Changes from the approved plan" in the next report and ask before doing it. Never change course silently.
 
-At build 3, always ask, never decide: Highlight Icon Card vs Solution Card for each Highlight card, the Stat Block accent, a lone section CTA as an Arrow Link, and every part that isn't 1:1 (Changes · Layer 2 › 13). A must-ask question that wasn't asked is never settled quietly: it goes under "Changes from the approved plan" in the next report, with the question.
+At build 3, always ask, never decide: Highlight Icon Card vs Solution Card for each Highlight card, the Stat Block accent, a lone section CTA as an Arrow Link, a label that names a product with another icon beside it (Changes · Layer 2 › 14), the line weight of scaled drawings whose Luminous slot size differs from Dark (asked after the reviews), and every part that isn't 1:1 (Changes · Layer 2 › 13). A must-ask question that wasn't asked is never settled quietly: it goes under "Changes from the approved plan" in the next report, with the question.
 
 Don't start the next build until the current one is approved, fixed and re-checked, and the user says go.
 
 ## Step 6 · Close-out
 
-1. One notes card per final frame, centred above it. Its header is the status line for that frame (page · step · frame · library · skill). Then what changed section by section (each marked Automated · confirm once or Needs your confirmation), what is open, the manual steps. Every claim about the file is read from the file, or quoted from the last compare, just before the card is written. If it can't be checked, the card says "not checked".
+1. One notes card per final frame, centred above it. Its header is the status line for that frame (page · step · frame · library · skill). Then what changed section by section (each marked Automated · confirm once or Needs your confirmation), what is open, the manual steps. Every claim about the file is read from the file, or quoted from the last compare, just before the card is written. If it can't be checked, the card says "not checked". Remove any icon sample frame from the working page, or keep it if the user says so (name the write).
 2. Close the session's Usage log frame in both places (Usage log › 4).
 3. Show the Translated pages row (`templates/session-log.md` › 3). After the user's yes, add it.
 4. List the library requests for Akash Gupta.
@@ -235,7 +235,7 @@ Each session writes only to its own frame, so several people can work at the sam
 - Switch page at most once per `use_figma` call; load other nodes with `getNodeByIdAsync`.
 - Pasting a library part as layers: `createInstance()` on the right variant → `detachInstance()`, then detach every nested instance: buttons, tags, arrow links and icons. Nothing stays linked. Keep the component's name and layer names. Never rebuild a part by hand.
 - Cloning a Format or Example frame: `clone()` it into the working frame, then detach every linked instance inside it. Tech Page final frames hold linked instances (for example its Stat Cards).
-- **Icons** (Page Translation › Changes · Layer 1 › 12): `createInstance()` on the Icon variant (Theme, Size, Colour) → `detachInstance()`, name it `Render SVG Icon`, empty its Glyph and put the page's own drawing in it. The Glyph keeps the component's size (Dark Card 30, Dark Card Small 24, Luminous 24) and clips. The drawing keeps its own size and proportions, is centred on whole pixels, and is scaled down only if it runs past the Glyph. Its ink takes the variant's glyph colour; shapes in a background colour that cut into it stay. A Glyph must be a plain frame (no auto layout), or resizing it stretches the drawing. Measure the drawing by its shapes' bounds, not by a clipped render.
+- **Icons** (Page Translation › Changes · Layer 1 › 12; Iconography › Size · the 10% rule): `createInstance()` on the Icon variant (Theme, Size, Colour) → `detachInstance()`, name it `Render SVG Icon`, empty its Glyph and put the page's own drawing in it. Nothing stays linked. The container and the Glyph keep the component's values; the Glyph keeps the component's size (Dark Card 30, Dark Card Small 24, Luminous Card and Card Small 24, Luminous Product 48) and clips. Size the drawing by the 10% rule against the locked drawing size for the slot (21.25 Dark Card, 17 Dark Card Small and Luminous, 34 Product), measured by its shapes' bounds: within 10% it keeps its own size and proportions; more than 10% off, larger or smaller, scale the whole drawing evenly to that size. Centre it in the Glyph as on the locked pages (no whole-pixel rule). Never stretch it. If it has lines and was scaled, the line weight is the user's call: build it scaled evenly with its lines, mark the line weight as open, and ask in the step report after the reviews, suggesting a sample review (line scaled with the drawing vs set to 2.125 / 1.7 / 3.4); make the sample frame only if the user confirms, then apply their choice. Its ink takes the variant's glyph colour; shapes in a background colour that cut into it stay. A Glyph must be a plain frame (no auto layout), or resizing it stretches the drawing. Measure the drawing by its shapes' bounds, not by a clipped render. Product marks: copy the component from Iconography › Product icons (Icon/Product/<name>) into the Glyph, detach it, then size, colour and ask as above; never keep the mark's own colour or size.
 - After cloning, change content only: `characters` of texts (load the fonts first; the text style stays), the drawing inside an Icon's Glyph, image fills, the number of cards (duplicate a card from the same row). Don't touch sizes, styles, paddings or gaps; if the content doesn't fit, report it instead of resizing.
 - `scripts/compare.js` is read-only. Fill in its CONFIG and paste the whole file into one `use_figma` call. Keep its line-break checks as written (they are built from a character code on purpose).
 - In another file, parts and styles come from the published library (import by key); the style check then accepts library styles. Sections that aren't components can't be imported: they are pasted by the user (Step 1 › 4).

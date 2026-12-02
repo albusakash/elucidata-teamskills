@@ -31,6 +31,7 @@ Use after each build, once the self-check is done, both reviewers have reported 
 | A1 | {{section}} | {{layer}} | {{category}} | {{quoted value}} → {{quoted value}} | {{locked layer named, or Page Translation rule}} |
 
 ### B · Icons
+Icon sizes follow the 10% rule against the locked drawing size; line weight after scaling and product names with another icon are asked. Line weight: suggest a sample review (line scaled with the drawing vs set to the slot's weight, beside a locked icon); make the sample frame only if the user confirms.
 - B1 {{section}} · {{layer (link)}} · {{what's wrong, quoted}} → {{should be, locked layer named}}. *Recommended:* {{answer}}.
 
 ### C · Infographics

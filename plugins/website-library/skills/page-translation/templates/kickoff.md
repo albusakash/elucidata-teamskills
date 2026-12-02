@@ -35,6 +35,7 @@ The "Built from" column is the build plan: each part is cloned from the variant 
 (Covers, where they apply: strokes out of layout, Section Header format, buttons and their mapping, styles from another file swapped, variables from the original file removed, text styles by slot, card symmetry, rounding, values within 4% or 1 px of a primitive, heading levels checked, icons and infographics.)
 
 ### B · Icons
+Icon sizes follow the 10% rule against the locked drawing size; line weight after scaling and product names with another icon are asked.
 - B1 {{section}} · {{icon item}} · {{what and why}}. *Recommended:* {{answer}}.
 
 ### C · Infographics

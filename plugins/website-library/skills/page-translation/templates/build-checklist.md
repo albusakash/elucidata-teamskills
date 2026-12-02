@@ -15,7 +15,7 @@ Pull this up for every section of every build, and whenever a part is checked on
 - [ ] Clone the Format into the frame; detach every linked instance inside it. Nothing stays linked.
 - [ ] Clone each Must part from its component variant, detach it, keep its names. Never rebuild a part by hand, never take it from an Example.
 - [ ] Lay the parts out as the Example and the card grid say.
-- [ ] Pour in the content: texts by slot (the text style stays), icons rebuilt from the Icon component with the page's own drawing in the Glyph (own size, centred, whole pixels, scaled down only if it runs past; variant's glyph colour), images. Duplicate a card from the same row for extra cards.
+- [ ] Pour in the content: texts by slot (the text style stays), icons rebuilt from the Icon component with the page's own drawing in the Glyph (10% rule against the locked drawing size 21.25 / 17 / 34: within 10% kept, more than 10% off scaled evenly to it; centred as on the locked pages; a scaled drawing with lines keeps its lines scaled and its line weight stays open until the user chooses after the reviews; the variant's glyph colour; product marks copied from Iconography and detached), images. Duplicate a card from the same row for extra cards.
 - [ ] Change nothing else: no sizes, styles, paddings, gaps or colours by hand. If the content doesn't fit, it goes in the report.
 - [ ] Section name: `Vertical Segment <type> - <Content> Section` (template) or `Section - <Content>` (library translation).
 
