@@ -1,6 +1,6 @@
 {
   "name": "website-library",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Elucidata's Website Library Correction and Translation Skill: corrects a Polly Dark web page against the Website Design Library in Figma and translates it into Polly Dark and Polly Luminous, Desktop and Mobile. Created by Akash Gupta.",
   "author": {
     "name": "Akash Gupta",

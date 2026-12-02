@@ -12,10 +12,10 @@ Pull this up for every section of every build, and whenever a part is checked on
 - [ ] **Content** from the content source: every text, icon, image, in order, and the decisions approved for this section.
 
 ## 2 · Build
-- [ ] Clone the Format into the frame; detach its linked instances (icon drawings stay linked).
+- [ ] Clone the Format into the frame; detach every linked instance inside it. Nothing stays linked.
 - [ ] Clone each Must part from its component variant, detach it, keep its names. Never rebuild a part by hand, never take it from an Example.
 - [ ] Lay the parts out as the Example and the card grid say.
-- [ ] Pour in the content: texts by slot (the text style stays), icon drawings into the Icon's Glyph, images. Duplicate a card from the same row for extra cards.
+- [ ] Pour in the content: texts by slot (the text style stays), icons rebuilt from the Icon component with the page's own drawing in the Glyph (own size, centred, whole pixels, scaled down only if it runs past; variant's glyph colour), images. Duplicate a card from the same row for extra cards.
 - [ ] Change nothing else: no sizes, styles, paddings, gaps or colours by hand. If the content doesn't fit, it goes in the report.
 - [ ] Section name: `Vertical Segment <type> - <Content> Section` (template) or `Section - <Content>` (library translation).
 
@@ -27,7 +27,7 @@ Pull this up for every section of every build, and whenever a part is checked on
   - side-by-side cards: matching layers at the same y, same line counts where it shows (tags, stats, titles);
   - text: no forced breaks on Mobile, no double spaces, no one-word lines;
   - fractions on fixed sizes: 0;
-  - hygiene: no styles from another file, no variables, no strokes in layout, no linked instances except icon drawings, no text without a style, no raw fills.
+  - hygiene: no styles from another file, no variables, no strokes in layout, no linked instances at all, no text without a style, no raw fills.
 - [ ] `copy` against the content source: nothing missing; anything added has a yes; case changes follow the rules (sentence case, proper nouns).
 
 ## 4 · Look

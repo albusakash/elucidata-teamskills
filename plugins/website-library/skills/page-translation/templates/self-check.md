@@ -16,9 +16,9 @@ Fill in after each build, before the reviewers start (Page Translation › AI re
 | 4 | Side by side | `fit` › alignment: matching layers in a row at different y, different line counts, cards of different heights | {{n}} | {{n}} | |
 | 5 | Text | `fit` › text: forced breaks (Mobile), double spaces, spaces before a break, one word per line | {{n}} | {{n}} | |
 | 6 | Copy | `copy`: missing / added without a yes / order changed | {{m}} / {{a}} / {{o}} | {{m}} / {{a}} / {{o}} | |
-| 7 | Hygiene | `fit` › hygiene: styles from another file, variables, strokes in layout, linked instances (not icon drawings), texts without a style, raw fills | {{n}} | {{n}} | |
+| 7 | Hygiene | `fit` › hygiene: styles from another file, variables, strokes in layout, linked instances (any), texts without a style, raw fills | {{n}} | {{n}} | |
 | 8 | Fractions | `fit` › fractions on fixed sizes | {{n}} | {{n}} | |
-| 9 | Icons | Icon frames clip, each has a Glyph frame that clips, blur as on the component, glyph size against its siblings (Migration › Caution) | {{n}} off | {{n}} off | |
+| 9 | Icons | Rebuilt from the Icon variant, never linked: container as the component (size, radius, fill, stroke, blur), Glyph a plain frame of the component's size that clips; the drawing at its own size and proportions, centred, whole pixels, inside the Glyph; ink in the variant's glyph colour (Changes · Layer 1 › 12, Migration › Caution); `fit` › icons | {{n}} off | {{n}} off | |
 | 10 | Values off the primitive scale | Library translation sections and drawings only: spacing, gap, radius, stroke weight, shadows more than 4% or 1 px from a primitive and not confirmed (Ground rules › Primitive values · the 4% rule) | {{n}} | {{n}} | |
 | 11 | Side-by-side look | Sections screenshotted beside their Format, Example or original; differences seen and not yet in rows 1–10 | {{n}} sections · {{n}} seen | {{n}} | |
 

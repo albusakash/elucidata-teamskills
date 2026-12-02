@@ -2,7 +2,7 @@
 // compare.js · READ-ONLY. Paste the whole file into one use_figma call after filling in CONFIG. It never writes.
 // Modes:
 //   spec : compares the build with its reference, layer by layer (matched by name and position among same-named siblings).
-//   fit  : checks the build on its own: overflow, content box, text wrapping, side-by-side alignment, fractions, hygiene.
+//   fit  : checks the build on its own: overflow, content box, text wrapping, side-by-side alignment, fractions, hygiene, icons.
 //   copy : compares every visible text in the original section with the build.
 //   all  : all three.
 const CONFIG = {
@@ -45,13 +45,9 @@ const isAL = n => n && 'layoutMode' in n && n.layoutMode !== 'NONE';
 function sizingH(n) { try { return n.layoutSizingHorizontal; } catch (e) { return 'FIXED'; } }
 function sizingV(n) { try { return n.layoutSizingVertical; } catch (e) { return 'FIXED'; } }
 
-// Icon drawings stay linked on pages; every other instance or component counts as a frame of layers.
-async function iconMain(n) {
-  if (n.type !== 'INSTANCE') return null;
-  const mc = await n.getMainComponentAsync();
-  const nm = mc ? (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name + ' › ' + mc.name : mc.name) : 'missing';
-  return /icon|render svg/i.test(nm) ? nm : null;
-}
+// Nothing on a page stays linked. In a reference, instances and components count as frames of layers.
+// Icons are rebuilt from the Icon component with the page's own drawing in the Glyph, so the spec compare checks the
+// Glyph frame itself and leaves its drawing out; the fit check measures the drawing (fit › icons).
 async function props(n) {
   const p = { type: n.type === 'INSTANCE' || n.type === 'COMPONENT' ? 'FRAME' : n.type, visible: n.visible };
   const parentAL = isAL(n.parent) && n.layoutPositioning !== 'ABSOLUTE';
@@ -114,17 +110,15 @@ async function props(n) {
       }
     }
   }
-  const icon = await iconMain(n);
-  if (icon) p.icon = icon;
   return p;
 }
 
-// Layers by path: name plus position among same-named siblings. Linked icon drawings are compared as a whole.
+// Layers by path: name plus position among same-named siblings. A Glyph's contents are the page's own drawing: not indexed.
 async function index(root, depth) {
   const map = new Map();
   const walk = async (n, path, d) => {
     map.set(path, n);
-    if (d >= depth || !('children' in n) || (await iconMain(n))) return;
+    if (d >= depth || !('children' in n) || n.name === 'Glyph') return;
     const seen = {};
     for (const c of n.children) { seen[c.name] = (seen[c.name] || 0) + 1; await walk(c, path + '/' + c.name + '[' + seen[c.name] + ']', d + 1); }
   };
@@ -174,7 +168,7 @@ function lineHeightPx(n) {
   return n.fontSize * 1.2;
 }
 async function fit(root) {
-  const out = { overflow: [], text: [], alignment: [], fractions: [], hygiene: [] };
+  const out = { overflow: [], text: [], alignment: [], fractions: [], hygiene: [], icons: [] };
   const abs = n => n.absoluteBoundingBox || { x: 0, y: 0, width: n.width, height: n.height };
   const lines = n => { const lh = lineHeightPx(n); return lh ? Math.max(1, Math.round(n.height / lh)) : null; };
   const all = [];
@@ -190,7 +184,7 @@ async function fit(root) {
     if (n.type === 'INSTANCE') {
       const mc = await n.getMainComponentAsync();
       const nm = mc ? (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name) : '';
-      if (!/icon|render svg/i.test(nm)) out.hygiene.push({ id: n.id, name: n.name, issue: 'linked instance of ' + nm });
+      out.hygiene.push({ id: n.id, name: n.name, issue: 'linked instance of ' + nm + ' (nothing stays linked; icons are rebuilt)' });
     }
     if (n.type === 'TEXT' && !n.textStyleId) out.hygiene.push({ id: n.id, name: n.name, issue: 'text without a text style' + (hidden ? ' (hidden)' : '') });
     if ('fills' in n && n.fills !== figma.mixed && n.fills.some(p => p.visible !== false) && !n.fillStyleId && n.type !== 'TEXT' && !/VECTOR|BOOLEAN_OPERATION|STAR|POLYGON/.test(n.type)) out.hygiene.push({ id: n.id, name: n.name, issue: 'raw fill ' + paints(n.fills) + (hidden ? ' (hidden)' : '') });
@@ -209,6 +203,25 @@ async function fit(root) {
       }
     } else if ('children' in n && n.type !== 'INSTANCE' && n.type !== 'GROUP' && !n.clipsContent) {
       n.children.filter(c => c.visible).forEach(c => { if (c.x < -0.5 || c.y < -0.5 || c.x + c.width > n.width + 0.5 || c.y + c.height > n.height + 0.5) out.overflow.push({ id: c.id, name: c.name, issue: 'outside its parent, not clipped', parent: n.name }); });
+    }
+    // icons: a plain Glyph frame that clips; the drawing inside it, on whole pixels (Changes · Layer 1 › 12)
+    if (n.name === 'Glyph' && (n.type === 'FRAME' || n.type === 'GROUP')) {
+      const issues = [];
+      if (n.type !== 'FRAME') issues.push('Glyph is a group, not a frame');
+      else { if (isAL(n)) issues.push('Glyph has auto layout'); if (!n.clipsContent) issues.push('Glyph does not clip'); }
+      if (![24, 30, 48].includes(Math.round(n.width)) || Math.abs(n.width - n.height) > 0.01) issues.push('Glyph is ' + r2(n.width) + ' × ' + r2(n.height) + ' (component sizes: 30, 24)');
+      const b0 = n.absoluteBoundingBox; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      // shapes under a mask count only as far as the mask shows them
+      const maskBox = l => { for (let a = l.parent; a && a !== n; a = a.parent) { const m = 'children' in a ? a.children.find(c => c.isMask) : null; if (m && m !== l) return m.absoluteBoundingBox; } return null; };
+      const inMask = l => { for (let a = l; a && a !== n; a = a.parent) if (a.isMask) return true; return false; };
+      n.findAll(l => (!('children' in l) || l.type === 'BOOLEAN_OPERATION') && l.visible && !inMask(l) && l.name !== 'Bounding box').forEach(l => { let b = l.absoluteBoundingBox; if (!b) return; const m = maskBox(l); if (m) { const bx = Math.max(b.x, m.x), by = Math.max(b.y, m.y), bx1 = Math.min(b.x + b.width, m.x + m.width), by1 = Math.min(b.y + b.height, m.y + m.height); if (bx1 <= bx || by1 <= by) return; b = { x: bx, y: by, width: bx1 - bx, height: by1 - by }; } x0 = Math.min(x0, b.x - b0.x); y0 = Math.min(y0, b.y - b0.y); x1 = Math.max(x1, b.x + b.width - b0.x); y1 = Math.max(y1, b.y + b.height - b0.y); });
+      if (x0 < 1e9) {
+        const W = x1 - x0, H = y1 - y0;
+        if (x0 < -0.05 || y0 < -0.05 || x1 > n.width + 0.05 || y1 > n.height + 0.05) issues.push('drawing runs past the Glyph');
+        if ([x0, y0, W, H].some(v => Math.abs(v - Math.round(v)) > 0.05)) issues.push('drawing not on whole pixels: ' + r2(W) + ' × ' + r2(H) + ' at ' + r2(x0) + ', ' + r2(y0));
+        if (Math.abs(x0 - (n.width - x1)) > 1.01 || Math.abs(y0 - (n.height - y1)) > 1.01) issues.push('drawing not centred');
+      }
+      if (issues.length) out.icons.push({ id: n.id, icon: n.parent ? n.parent.name : '', issue: issues.join('; ') });
     }
     // text
     if (n.type === 'TEXT') {

@@ -18,7 +18,7 @@ In the library, clone the hidden `Session / Template` (`1071:3`) to the end of `
 
 | User | Tool and model | Skill version | Library version | File and link | Page and original frame | Mode | Status |
 |---|---|---|---|---|---|---|---|
-| {{name (email), from the Figma account}} | {{tool · model}} | 1.4.1 | {{latest changelog version}} | {{file name · link}} | {{page · original frame id}} | {{Template / Library (section by section)}} | {{Open / Closed}} |
+| {{name (email), from the Figma account}} | {{tool · model}} | 1.4.2 | {{latest changelog version}} | {{file name · link}} | {{page · original frame id}} | {{Template / Library (section by section)}} | {{Open / Closed}} |
 
 **Commits** (a row at every commit; clone the hidden `Row / Template`):
 

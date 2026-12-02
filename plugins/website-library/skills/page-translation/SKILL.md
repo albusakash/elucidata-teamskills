@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.4.1
+Skill version 1.4.2
 ```
 
 **Working agreement: what I will and won't do**
@@ -66,7 +66,7 @@ After the agreement, four rules hold for the whole run:
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.4.1**
+**Skill version: 1.4.2**
 
 ## Notice (protected)
 
@@ -233,8 +233,9 @@ Each session writes only to its own frame, so several people can work at the sam
 ## Figma tool notes (for the AI)
 
 - Switch page at most once per `use_figma` call; load other nodes with `getNodeByIdAsync`.
-- Pasting a library part as layers: `createInstance()` on the right variant → `detachInstance()`, then detach nested buttons, tags and arrow links; icon drawings (`Icon` set, `Render SVG Icon`) stay linked. Keep the component's name and layer names. Never rebuild a part by hand.
-- Cloning a Format or Example frame: `clone()` it into the working frame, then detach every linked instance inside it except icon drawings. Tech Page final frames hold linked instances (for example its Stat Cards).
+- Pasting a library part as layers: `createInstance()` on the right variant → `detachInstance()`, then detach every nested instance: buttons, tags, arrow links and icons. Nothing stays linked. Keep the component's name and layer names. Never rebuild a part by hand.
+- Cloning a Format or Example frame: `clone()` it into the working frame, then detach every linked instance inside it. Tech Page final frames hold linked instances (for example its Stat Cards).
+- **Icons** (Page Translation › Changes · Layer 1 › 12): `createInstance()` on the Icon variant (Theme, Size, Colour) → `detachInstance()`, name it `Render SVG Icon`, empty its Glyph and put the page's own drawing in it. The Glyph keeps the component's size (Dark Card 30, Dark Card Small 24, Luminous 24) and clips. The drawing keeps its own size and proportions, is centred on whole pixels, and is scaled down only if it runs past the Glyph. Its ink takes the variant's glyph colour; shapes in a background colour that cut into it stay. A Glyph must be a plain frame (no auto layout), or resizing it stretches the drawing. Measure the drawing by its shapes' bounds, not by a clipped render.
 - After cloning, change content only: `characters` of texts (load the fonts first; the text style stays), the drawing inside an Icon's Glyph, image fills, the number of cards (duplicate a card from the same row). Don't touch sizes, styles, paddings or gaps; if the content doesn't fit, report it instead of resizing.
 - `scripts/compare.js` is read-only. Fill in its CONFIG and paste the whole file into one `use_figma` call. Keep its line-break checks as written (they are built from a character code on purpose).
 - In another file, parts and styles come from the published library (import by key); the style check then accepts library styles. Sections that aren't components can't be imported: they are pasted by the user (Step 1 › 4).
