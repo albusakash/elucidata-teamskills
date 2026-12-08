@@ -8,7 +8,7 @@ Use after each build, once the self-check is done, both reviewers have reported 
 
 ---
 
-`{{Page}} · Step {{n}}/4 {{frame type}} · frame {{id}} · library {{version}} · skill {{version}}`
+`{{Page}} · Step {{n}}/6 {{frame type}} · frame {{id}} · library {{version}} · skill {{version}}`
 
 ### Overview
 - **Step:** {{Page}} · Step {{n}}: content from {{content source frame}} → {{after frame}} · parts and formats: {{theme · device}} · library {{version}} · {{date}}

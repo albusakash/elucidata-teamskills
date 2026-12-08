@@ -1,6 +1,6 @@
 ---
 name: page-translation
-description: Elucidata's Website Library correction and translation skill. Use when someone brings a Polly Dark web page into Figma and wants it corrected against the Website Design Library and translated into four final frames (Polly Dark Desktop and Mobile, Polly Luminous Desktop and Mobile), or says "page translation", "translate this page", "reform this page", "make the mobile / Luminous version" of a website page. Every run starts by printing the skill's banner and working agreement and waiting for the user to reply "I swear" or "agreed".
+description: Elucidata's Website Library correction and translation skill. Use when someone brings a Polly Dark web page into Figma and wants it corrected against the Website Design Library and translated into six final frames (Polly Dark Desktop, Tablet and Mobile, Polly Luminous Desktop, Tablet and Mobile), or says "page translation", "translate this page", "reform this page", "make the mobile / tablet / Luminous version" of a website page. Every run starts by printing the skill's banner and working agreement and waiting for the user to reply "I swear" or "agreed".
 ---
 
 <!--
@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.4.3
+Skill version 1.5.0
 ```
 
 **Working agreement: what I will and won't do**
@@ -62,11 +62,11 @@ The pledge is the only light-hearted part. The will / won't lists and "stop" are
 
 After the agreement, four rules hold for the whole run:
 - **Fresh start.** If this skill was installed or updated in this conversation, ask the user to send "Run page translation" in a new turn before doing anything else. If this conversation doesn't yet show the banner, the agreement and the user's "I swear" or "agreed", you are not running the skill properly: print them now and wait.
-- **Status line.** Begin every message after the agreement with one line: `<Page> · Step <n>/4 <frame type> · frame <id> · library <version> · skill <version>` (before the builds, use `Step 0/4 Intake` or `Step 0/4 First pass`).
+- **Status line.** Begin every message after the agreement with one line: `<Page> · Step <n>/6 <frame type> · frame <id> · library <version> · skill <version>` (before the builds, use `Step 0/6 Intake` or `Step 0/6 First pass`).
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.4.3**
+**Skill version: 1.5.0**
 
 ## Notice (protected)
 
@@ -116,7 +116,7 @@ Before the first `use_figma` call, load the Figma connector's own `figma-use` gu
 Read, cheaply:
 - local variable collections in the library (are there any of its own?);
 - **Organisms › `Doc / Organisms`** (`1082:3` on `14:15`): is it there, and its levels (Must, Format, Example);
-- **Tech Page › Final · v0.40** (`851:8746`) and its four frames (`841:6558`, `841:6667`, `841:6782`, `841:6891`);
+- **Tech Page › Final · v0.40** (`851:8746`) and its six frames: Polly Dark Desktop `841:6558`, Tablet `1347:4435`, Mobile `841:6667`; Polly Luminous Desktop `841:6782`, Tablet `1347:5129`, Mobile `841:6891`;
 - the latest changelog version (last row of `17:177` on Read Me `14:2`);
 - that the Page Translation page (`545:2`) is there.
 
@@ -140,7 +140,7 @@ Intake: please confirm
 - Website page name: <name>
 - Original frame: <name> (<id>), on page <page>. It is never changed.
 - Working page: <page> (in the library, under Final Pages / in <file>: library frames pasted by hand / exception: "<the user's words>")
-- The four frames: <Page> · Polly Dark · Desktop, <Page> · Polly Dark · Mobile, <Page> · Polly Luminous · Desktop, <Page> · Polly Luminous · Mobile
+- The six frames: <Page> · Polly Dark · Desktop, <Page> · Polly Dark · Tablet, <Page> · Polly Dark · Mobile, <Page> · Polly Luminous · Desktop, <Page> · Polly Luminous · Tablet, <Page> · Polly Luminous · Mobile
 - User (from your Figma account): <name, email>
 - Usage log: one frame for this session in Read Me › Usage log and on your page
 Reply "confirmed" or correct any line.
@@ -163,14 +163,14 @@ Follow Page Translation › First pass (`972:72`):
    - **More than 25%:** before the full reply, stop and ask: *"This page has no matching template in the library: <n> of <m> sections don't match. Confirm, and I'll translate it section by section: matched sections follow their template, the rest get library translation."* On a yes, record the mode in the Usage log frame with `⚑ For Akash · No template · <page> · <n> of <m> sections unmatched`, and add a library request.
    - **25% or less:** template translation. Any unmatched section gets library translation and is listed as such.
    - In both modes the Footer and Sub Footer are replaced with the library versions. Tell the user; don't ask. Contact is matched like any other section.
-5. **Source map.** For every section, write down what it will be built from, in all four versions: the Must parts (component set and variant node ids, from the Parts index), the Format (Organisms Hero or Contact copy, or segment type and its table values), the Example section if one fits, and the card grid (Organisms › Card grids: at most three per row; 4 cards in 2 × 2; 5 or 6 in 3 columns; Integration keeps 2 columns; Mobile stacks). A card count that doesn't fit the grid is asked. The map goes in the reply's Outline and is the build plan.
+5. **Source map.** For every section, write down what it will be built from, in all six versions (a Tablet is built from its Mobile parts, laid out by Page Translation › Tablet): the Must parts (component set and variant node ids, from the Parts index), the Format (Organisms Hero or Contact copy, or segment type and its table values), the Example section if one fits, and the card grid (Organisms › Card grids: at most three per row; 4 cards in 2 × 2; 5 or 6 in 3 columns; Integration keeps 2 columns; Mobile stacks; Tablet stacks one card per row, with Stat Cards and Integration in 2 columns). A card count that doesn't fit the grid is asked. The map goes in the reply's Outline and is the build plan.
 6. **Reply** by filling in `templates/kickoff.md` exactly. Wait for the user's approval, which can be by number ("approve all except D2").
 
 **Values** (Ground rules › Primitive values · the 4% rule, `1070:6`): a value set by a library part or style follows the library. Every other spacing, gap, radius, stroke weight and shadow value is compared with the nearest primitive: within 4% or 1 px, whichever is larger, it is snapped and goes in the Automatic table; beyond that it is a design decision and the user's call, listed in its section with the value, the nearest primitive and the difference.
 
 **Variables** (Ground rules › Variables from other files): layers cloned from the library carry none. On anything kept from the original (library translation sections, drawings), every variable from the page's original file is removed, and none are added; colours and type take the local styles, and numbers follow the primitive values.
 
-## Step 5 · The four builds
+## Step 5 · The six builds
 
 In this order. Each frame takes its **parts and formats** from the library version for its theme and device, and its **content** (copy, icons, images, number of cards, decisions) from the frame named:
 
@@ -178,17 +178,30 @@ In this order. Each frame takes its **parts and formats** from the library versi
 |---|---|---|---|
 | 1 | `<Page> · Polly Dark · Desktop` | Dark · Desktop | the original |
 | 2 | `<Page> · Polly Dark · Mobile` | Dark · Mobile | frame 1 |
-| 3 | `<Page> · Polly Luminous · Desktop` | Luminous · Desktop | frame 1 |
-| 4 | `<Page> · Polly Luminous · Mobile` | Luminous · Mobile | frame 3 |
+| 3 | `<Page> · Polly Dark · Tablet` | Dark · Mobile, laid out by Page Translation › Tablet | frame 2, once approved |
+| 4 | `<Page> · Polly Luminous · Desktop` | Luminous · Desktop | frame 1 |
+| 5 | `<Page> · Polly Luminous · Mobile` | Luminous · Mobile | frame 4 |
+| 6 | `<Page> · Polly Luminous · Tablet` | Luminous · Mobile, laid out by Page Translation › Tablet | frame 5, once approved |
 
-Luminous is never made by recolouring Dark: its parts and formats are the Luminous ones, cloned. Mobile is never made by shrinking Desktop: its parts are the Mobile variants. The rules on `545:2` (Changes and Conversion, Layers 1 and 2) still decide content, naming, heading levels, buttons, what is asked and the library translation sections. Frames sit to the right of the original in this order (Before you start › 5 · Frames). Library parts go in as layers, not linked components (Ground rules › Pages hold layers).
+Luminous is never made by recolouring Dark: its parts and formats are the Luminous ones, cloned. Mobile is never made by shrinking Desktop: its parts are the Mobile variants. A Tablet is never made from Desktop. The rules on `545:2` (Changes and Conversion, Layers 1 and 2, Tablet) still decide content, naming, heading levels, buttons, what is asked and the library translation sections. The build order above is not the placing order: frames sit to the right of the original as Dark Desktop, Dark Tablet, Dark Mobile, Luminous Desktop, Luminous Tablet, Luminous Mobile (Before you start › 5 · Frames). Library parts go in as layers, not linked components (Ground rules › Pages hold layers).
+
+**Tablets (builds 3 and 6)** follow Page Translation › Tablet (`1347:5954`), all 14 rules:
+- Copy the theme's approved Mobile frame, widen it to 768 and detach every instance. Mobile text styles and Mobile parts only; nothing is swapped for a Desktop part.
+- Sections keep their Mobile padding with sides 24 (content 720). Remove min heights carried over from Mobile.
+- Max width 640 (Fill, never a fixed 640): section headers, the hero text group, the Delivered card, the FAQ list and its items, the Contact heading, the Ticker Bar content.
+- Cards Fill with min 342 and max 520, one per row. Stat Cards and Integration wrap into 2 columns with the theme's gap. Hero stats wrap, each min 160 and max 240.
+- Button pairs sit side by side: horizontal, wrap, gap 16. A lone Arrow Link stays as it is.
+- Sub Footer in one row (Logo Row and Contact Row side by side, min 326, max 520); the Footer is the Mobile footer at the full width.
+- Keep the theme's alignment: Polly Dark centred, Polly Luminous left-aligned.
+- Always ask: a hero that differs from the Tech Page's (rule 11), and adding any part that Mobile leaves out (rule 13).
+- Compare: mode `spec` against the Mobile variants (Fill and the min and max widths set by the Tablet rules are expected, not differences), mode `fit` at 768, and side by side with the locked tablet of the same theme: Polly Dark `1347:4435`, Polly Luminous `1347:5129`.
 
 For each build, run this loop:
 1. **Build, section by section,** following `templates/build-checklist.md` for every section: clone the Format, clone each Must part in its variant, lay them out as the Example and the card grid say, pour in the content. Library translation sections follow Library translation · when no template matches. Post one progress line after each section, for example `✓ Capabilities · 3 Stat Cards · 41 layers · compare 0`, and name every write first (hard limit 5).
 2. **Compare, after each section** (checklist part 3). Run `scripts/compare.js`:
    - mode `spec` against each Must part's component variant: **0 differences** is the only pass, apart from Fill/Fixed width set by the row and differences the user approved;
    - mode `spec` against the Format (depth 1 for a segment shell): every difference is listed as the user's call;
-   - mode `fit` on the section: overflow, content box, text (forced breaks are removed on Mobile), side-by-side alignment, fractions, hygiene;
+   - mode `fit` on the section: overflow, content box, text (forced breaks are removed on Mobile and Tablet), side-by-side alignment, fractions, hygiene;
    - mode `copy` against the content source: nothing missing, nothing added without a yes.
    Fix what the compare finds before the next section. Keep its output: the self-check, the report and the notes cards quote it.
 3. **Look side by side.** Screenshot each section of the build next to the same section of its Format or Example (or, for library translation, the original). List every difference you see, with its layer link: colour, alignment, wrapping, spacing, icons. Do this before trusting the numbers.
@@ -202,7 +215,7 @@ For each build, run this loop:
 
 **Changes from the approved plan.** If anything is done, or recommended, differently from an item the user approved in the first pass or a report, list it under "Changes from the approved plan" in the next report and ask before doing it. Never change course silently.
 
-At build 3, always ask, never decide: Highlight Icon Card vs Solution Card for each Highlight card, the Stat Block accent, a lone section CTA as an Arrow Link, a label that names a product with another icon beside it (Changes · Layer 2 › 14), the line weight of scaled drawings whose Luminous slot size differs from Dark (asked after the reviews), and every part that isn't 1:1 (Changes · Layer 2 › 13). A must-ask question that wasn't asked is never settled quietly: it goes under "Changes from the approved plan" in the next report, with the question.
+At build 4 (Polly Luminous Desktop), always ask, never decide: Highlight Icon Card vs Solution Card for each Highlight card, the Stat Block accent, a lone section CTA as an Arrow Link, a label that names a product with another icon beside it (Changes · Layer 2 › 14), the line weight of scaled drawings whose Luminous slot size differs from Dark (asked after the reviews), and every part that isn't 1:1 (Changes · Layer 2 › 13). A must-ask question that wasn't asked is never settled quietly: it goes under "Changes from the approved plan" in the next report, with the question.
 
 Don't start the next build until the current one is approved, fixed and re-checked, and the user says go.
 
@@ -245,3 +258,4 @@ Each session writes only to its own frame, so several people can work at the sam
 - Hidden layers ignore sizing changes: show, set, hide again.
 - A Tag's text layer is also named "Label": target buttons by their Button frame.
 - `strokesIncludedInLayout = false` on every auto layout frame you create or touch.
+- **Tablet widths:** set `layoutSizingHorizontal = 'FILL'` first, then `minWidth` / `maxWidth` on that child (640, or 342 and 520 for cards). Never `resize()` to 640 or 520. Two-column rows use `layoutWrap = 'WRAP'` with `itemSpacing` and `counterAxisSpacing` set to the theme's gap. In `compare.js` set `device: 'tablet'`.

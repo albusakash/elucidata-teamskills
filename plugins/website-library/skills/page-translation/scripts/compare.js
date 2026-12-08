@@ -12,7 +12,7 @@ const CONFIG = {
   level: 'must',              // 'must' | 'format' | 'example'
   depth: 99,                  // how deep the spec compare goes; use 1 for a Format shell
   original: '{{ORIGINAL_ID}}',// the original section, for the copy check ('' to skip)
-  device: 'desktop',          // 'desktop' | 'mobile' (mobile flags forced line breaks)
+  device: 'desktop',          // 'desktop' | 'tablet' | 'mobile' (tablet and mobile flag forced line breaks)
   limit: 150                  // most rows returned per list
 };
 
@@ -231,7 +231,7 @@ async function fit(root) {
     // text
     if (n.type === 'TEXT') {
       const t = n.characters, words = t.trim().split(/\s+/).filter(Boolean).length, l = lines(n);
-      if (BREAK.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'forced line break' + (CONFIG.device === 'mobile' ? ' (remove on Mobile)' : ''), text: t.slice(0, 80) });
+      if (BREAK.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'forced line break' + (CONFIG.device !== 'desktop' ? ' (remove on Mobile and Tablet)' : ''), text: t.slice(0, 80) });
       if (SPACE_BREAK.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'space before a line break or at the end', text: t.slice(0, 80) });
       if (/ {2,}/.test(t)) out.text.push({ id: n.id, name: n.name, issue: 'double space', text: t.slice(0, 80) });
       if (l && words > 1 && l >= words) out.text.push({ id: n.id, name: n.name, issue: 'one word per line (' + l + ' lines, ' + words + ' words)', text: t.slice(0, 80) });

@@ -8,7 +8,7 @@ Use after the first pass (Page Translation › First pass `972:72`), once the in
 
 ---
 
-`{{Page}} · Step 0/4 First pass · frame {{original id}} · library {{version}} · skill {{version}}`
+`{{Page}} · Step 0/6 First pass · frame {{original id}} · library {{version}} · skill {{version}}`
 
 ### Overview
 - **Mode:** {{Template translation / Library translation, section by section: {{n}} of {{m}} sections have no template}}
@@ -24,7 +24,7 @@ Use after the first pass (Page Translation › First pass `972:72`), once the in
 |---|---|---|---|---|---|---|---|---|---|
 | D | {{Hero}} | {{exact / reform into <library section> / library translation}} | {{Organisms Hero copy id · Stat Frame 237:53, Button 605:14 · Tech Page Hero · –}} | {{n or –}} | | | | | |
 
-The "Built from" column is the build plan: each part is cloned from the variant named, in all four versions.
+The "Built from" column is the build plan: each part is cloned from the variant named, in all six versions (tablets use the Mobile variants, laid out by Page Translation › Tablet).
 
 ### A · Automatic · one yes for the whole table
 
@@ -66,11 +66,13 @@ Copy in your original; never mixed into the sections.
 **Rulebook defaults changed:** {{anything recommended above that differs from a Page Translation rule, with the rule named, or None}}
 
 ### What happens next
-Your page becomes four frames on **{{working page}}**, to the right of the original, each with one notes card centred above it:
+Your page becomes six frames on **{{working page}}**, to the right of the original (Desktop, Tablet, Mobile per theme), each with one notes card centred above it. They are built in this order:
 1. **{{Page}} · Polly Dark · Desktop**: this step, about {{time}} including the self-check and both reviews.
 2. **{{Page}} · Polly Dark · Mobile**, from 1.
-3. **{{Page}} · Polly Luminous · Desktop**, from 1. I'll ask you then: {{always-ask items on this page}}.
-4. **{{Page}} · Polly Luminous · Mobile**, from 3.
+3. **{{Page}} · Polly Dark · Tablet**, from 2 once you approve it.{{ I'll ask you then: hero / parts Mobile leaves out, if any}}
+4. **{{Page}} · Polly Luminous · Desktop**, from 1. I'll ask you then: {{always-ask items on this page}}.
+5. **{{Page}} · Polly Luminous · Mobile**, from 4.
+6. **{{Page}} · Polly Luminous · Tablet**, from 5 once you approve it.
 
 Your session's Usage log frame gets a row each time I make or change something.
 

@@ -14,7 +14,7 @@ Fill in after each build, before the reviewers start (Page Translation › AI re
 | 2 | Formats against Organisms | `spec` depth 1 against each section's Format: differences, each listed as your call | {{n}} | {{n}} | |
 | 3 | Overflow and content box | `fit` › overflow: children past their parent's content box, rows wider than the box, layers outside an unclipped parent | {{n}} | {{n}} | |
 | 4 | Side by side | `fit` › alignment: matching layers in a row at different y, different line counts, cards of different heights | {{n}} | {{n}} | |
-| 5 | Text | `fit` › text: forced breaks (Mobile), double spaces, spaces before a break, one word per line | {{n}} | {{n}} | |
+| 5 | Text | `fit` › text: forced breaks (Mobile, Tablet), double spaces, spaces before a break, one word per line | {{n}} | {{n}} | |
 | 6 | Copy | `copy`: missing / added without a yes / order changed | {{m}} / {{a}} / {{o}} | {{m}} / {{a}} / {{o}} | |
 | 7 | Hygiene | `fit` › hygiene: styles from another file, variables, strokes in layout, linked instances (any), texts without a style, raw fills | {{n}} | {{n}} | |
 | 8 | Fractions | `fit` › fractions on fixed sizes | {{n}} | {{n}} | |

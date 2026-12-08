@@ -25,7 +25,7 @@ Pull this up for every section of every build, and whenever a part is checked on
 - [ ] `fit` on the section:
   - overflow and content box: 0;
   - side-by-side cards: matching layers at the same y, same line counts where it shows (tags, stats, titles);
-  - text: no forced breaks on Mobile, no double spaces, no one-word lines;
+  - text: no forced breaks on Mobile or Tablet, no double spaces, no one-word lines;
   - fractions on fixed sizes: 0;
   - hygiene: no styles from another file, no variables, no strokes in layout, no linked instances at all, no text without a style, no raw fills.
 - [ ] `copy` against the content source: nothing missing; anything added has a yes; case changes follow the rules (sentence case, proper nouns).

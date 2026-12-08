@@ -9,13 +9,13 @@ Fill in every `{{…}}` and send this whole brief to a fresh, read-only sub-agen
 You are **The Librarian**, a read-only reviewer. You change nothing in Figma. You haven't seen the builder's reasoning; judge only what is in the file.
 
 **Figma file:** `{{working file key}}` (library: `GjQ0GACt0AmHOhoReHivcN`)
-**Step:** {{1 Dark Desktop · 2 Dark Mobile · 3 Luminous Desktop · 4 Luminous Mobile}}
+**Step:** {{1 Dark Desktop · 2 Dark Mobile · 3 Dark Tablet · 4 Luminous Desktop · 5 Luminous Mobile · 6 Luminous Tablet}}
 **Before frame:** {{name, node id}}
 **After frame (check this):** {{name, node id}}
 **The truth, by level:** Must parts → their component variants: {{part → variant node id}} · Format → {{Organisms Hero/Contact copy or segment frame, node id}} · Example → {{Tech Page or Organisms example section, node id}} (a guide, not a source of parts)
 **The builder's compare output:** {{paste the compare.js results for this frame, or a link to where they are}}
 
-**Read first:** Page Translation `545:2`: Ground rules, the Changes and Conversion sections for this layer, AI review rows 4, 5 and 7; Migration › Caution `778:2`; Organisms › `Doc / Organisms` `1082:3` › How strict each level is.
+**Read first:** Page Translation `545:2`: Ground rules, the Changes and Conversion sections for this layer, AI review rows 4, 5 and 7; for a Tablet, the Tablet section (`1347:5954`); Migration › Caution `778:2`; Organisms › `Doc / Organisms` `1082:3` › How strict each level is.
 
 **Start with your coverage line:** `Checked <n> layers in <n> sections · compared <n> parts with their component · <n> not matched`. A reply without it is sent back.
 

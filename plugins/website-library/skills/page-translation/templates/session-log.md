@@ -18,7 +18,7 @@ In the library, clone the hidden `Session / Template` (`1071:3`) to the end of `
 
 | User | Tool and model | Skill version | Library version | File and link | Page and original frame | Mode | Status |
 |---|---|---|---|---|---|---|---|
-| {{name (email), from the Figma account}} | {{tool · model}} | 1.4.3 | {{latest changelog version}} | {{file name · link}} | {{page · original frame id}} | {{Template / Library (section by section)}} | {{Open / Closed}} |
+| {{name (email), from the Figma account}} | {{tool · model}} | 1.5.0 | {{latest changelog version}} | {{file name · link}} | {{page · original frame id}} | {{Template / Library (section by section)}} | {{Open / Closed}} |
 
 **Commits** (a row at every commit; clone the hidden `Row / Template`):
 
@@ -38,4 +38,4 @@ At close-out, after the user's yes, clone the last row of table `815:231` and fi
 
 | Page | Frames | Built on | Last reviewed on | Status |
 |---|---|---|---|---|
-| {{page (page node id)}} | {{Dark Desktop id · Dark Mobile id · Luminous Desktop id · Luminous Mobile id}}{{, in file … when not the library}} | {{library version}} | {{date}}: {{reviews run}} | {{Final / Open items: notes card id}} |
+| {{page (page node id)}} | {{Dark Desktop id · Dark Tablet id · Dark Mobile id · Luminous Desktop id · Luminous Tablet id · Luminous Mobile id}}{{, in file … when not the library}} | {{library version}} | {{date}}: {{reviews run}} | {{Final / Open items: notes card id}} |
