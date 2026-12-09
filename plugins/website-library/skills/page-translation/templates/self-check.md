@@ -20,6 +20,7 @@ Fill in after each build, before the reviewers start (Page Translation › AI re
 | 8 | Fractions | `fit` › fractions on fixed sizes | {{n}} | {{n}} | |
 | 9 | Icons | Rebuilt from the Icon variant, never linked: container as the component (size, radius, fill, stroke, blur), Glyph a plain frame of the component's size that clips; the drawing sized by the 10% rule against the locked drawing size (21.25 / 17 / 34), centred as on the locked pages, never stretched; line weight as the user chose (open until asked after the reviews; sample review only if confirmed); ink in the variant's glyph colour; product marks copied from Iconography (Changes · Layer 1 › 12, Migration › Caution); `fit` › icons | {{n}} off | {{n}} off | |
 | 10 | Values off the primitive scale | Library translation sections and drawings only: spacing, gap, radius, stroke weight, shadows more than 4% or 1 px from a primitive and not confirmed (Ground rules › Primitive values · the 4% rule) | {{n}} | {{n}} | |
+| 10b | Tablet rules (tablets only) | `fit` › tablet with `device: 'tablet'` and the theme: each item names its Page Translation › Tablet rule; `tablet991Info` reported, not counted | {{n}} | {{n}} | |
 | 11 | Side-by-side look | Sections screenshotted beside their Format, Example or original; differences seen and not yet in rows 1–10 | {{n}} sections · {{n}} seen | {{n}} | |
 
 **Fails left after fixes:** {{list with layer links and the compare line, or None}}

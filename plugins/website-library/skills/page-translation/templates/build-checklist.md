@@ -27,7 +27,8 @@ Pull this up for every section of every build, and whenever a part is checked on
   - side-by-side cards: matching layers at the same y, same line counts where it shows (tags, stats, titles);
   - text: no forced breaks on Mobile or Tablet, no double spaces, no one-word lines;
   - fractions on fixed sizes: 0;
-  - hygiene: no styles from another file, no variables, no strokes in layout, no linked instances at all, no text without a style, no raw fills.
+  - hygiene: no styles from another file, no variables, no strokes in layout, no linked instances at all, no text without a style, no raw fills;
+  - tablets only (`device: 'tablet'`, `theme` set): `fit › tablet` empty, each item names its Tablet rule; `spec` widths and wraps set by the Tablet rules sit in `tabletExpected`.
 - [ ] `copy` against the content source: nothing missing; anything added has a yes; case changes follow the rules (sentence case, proper nouns).
 
 ## 4 · Look

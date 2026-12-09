@@ -2,7 +2,8 @@
 // compare.js · READ-ONLY. Paste the whole file into one use_figma call after filling in CONFIG. It never writes.
 // Modes:
 //   spec : compares the build with its reference, layer by layer (matched by name and position among same-named siblings).
-//   fit  : checks the build on its own: overflow, content box, text wrapping, side-by-side alignment, fractions, hygiene, icons.
+//   fit  : checks the build on its own: overflow, content box, text wrapping, side-by-side alignment, fractions, hygiene, icons;
+//          with device 'tablet' also the Page Translation › Tablet rules (fit › tablet, each item names its rule).
 //   copy : compares every visible text in the original section with the build.
 //   all  : all three.
 const CONFIG = {
@@ -12,7 +13,8 @@ const CONFIG = {
   level: 'must',              // 'must' | 'format' | 'example'
   depth: 99,                  // how deep the spec compare goes; use 1 for a Format shell
   original: '{{ORIGINAL_ID}}',// the original section, for the copy check ('' to skip)
-  device: 'desktop',          // 'desktop' | 'tablet' | 'mobile' (tablet and mobile flag forced line breaks)
+  device: 'desktop',          // 'desktop' | 'tablet' | 'mobile' (tablet and mobile flag forced line breaks; tablet adds the Tablet rules)
+  theme: '',                  // 'dark' | 'luminous': the Tablet alignment check (Dark centred, Luminous left); '' skips it
   limit: 150                  // most rows returned per list
 };
 
@@ -146,7 +148,10 @@ function refPathFor(path, refMap) {
 
 async function spec(build, ref) {
   const bMap = await index(build, CONFIG.depth), rMap = await index(ref, CONFIG.depth);
-  const diffs = [], extra = [], usedRef = new Set();
+  const diffs = [], extra = [], usedRef = new Set(), tabletExpected = [];
+  // A Tablet is compared with its Mobile parts. Widths, wraps and row direction set by Page Translation › Tablet
+  // are expected there: they are listed apart (tabletExpected) and checked by fit › tablet, not counted as differences.
+  const TABLET_KEYS = ['sizingH', 'sizingV', 'width', 'height', 'minW', 'maxW', 'minH', 'maxH', 'layout', 'wrap', 'gap2', 'alignMain', 'alignCross'];
   for (const [path, b] of bMap) {
     const m = refPathFor(path, rMap);
     if (!m) { extra.push({ path: path || '(root)', id: b.id, type: b.type }); continue; }
@@ -154,11 +159,15 @@ async function spec(build, ref) {
     const pb = await props(b), pr = await props(rMap.get(m.path));
     if (path === '') for (const k of ['sizingH', 'sizingV', 'positioning', 'x', 'y']) { delete pb[k]; delete pr[k]; } // the root sits in a different parent
     for (const k of new Set([...Object.keys(pb), ...Object.keys(pr)])) {
-      if (String(pb[k]) !== String(pr[k])) diffs.push({ path: path || '(root)', id: b.id, refId: rMap.get(m.path).id, prop: k, build: pb[k], ref: pr[k], repeat: m.repeat || undefined });
+      if (String(pb[k]) === String(pr[k])) continue;
+      const row = { path: path || '(root)', id: b.id, refId: rMap.get(m.path).id, prop: k, build: pb[k], ref: pr[k], repeat: m.repeat || undefined };
+      if (CONFIG.device === 'tablet' && TABLET_KEYS.includes(k)) tabletExpected.push(row); else diffs.push(row);
     }
   }
   const missing = [...rMap.keys()].filter(p => !usedRef.has(p)).map(p => ({ path: p, refId: rMap.get(p).id, type: rMap.get(p).type }));
-  return { level: CONFIG.level, layersBuild: bMap.size, layersRef: rMap.size, differences: diffs.length, diffs: diffs.slice(0, CONFIG.limit), extra: extra.slice(0, CONFIG.limit), missing: missing.slice(0, CONFIG.limit) };
+  const res = { level: CONFIG.level, layersBuild: bMap.size, layersRef: rMap.size, differences: diffs.length, diffs: diffs.slice(0, CONFIG.limit), extra: extra.slice(0, CONFIG.limit), missing: missing.slice(0, CONFIG.limit) };
+  if (CONFIG.device === 'tablet') { res.tabletExpectedCount = tabletExpected.length; res.tabletExpected = tabletExpected.slice(0, CONFIG.limit); }
+  return res;
 }
 
 function lineHeightPx(n) {
@@ -169,6 +178,7 @@ function lineHeightPx(n) {
 }
 async function fit(root) {
   const out = { overflow: [], text: [], alignment: [], fractions: [], hygiene: [], icons: [], iconLinesInfo: [] };
+  if (CONFIG.device === 'tablet') { out.tablet = []; out.tablet991Info = []; }
   const abs = n => n.absoluteBoundingBox || { x: 0, y: 0, width: n.width, height: n.height };
   const lines = n => { const lh = lineHeightPx(n); return lh ? Math.max(1, Math.round(n.height / lh)) : null; };
   const all = [];
@@ -266,8 +276,49 @@ async function fit(root) {
       }
     }
   }
+  if (CONFIG.device === 'tablet') await tabletRules(root, all, out);
   const counts = {}; for (const k in out) { counts[k] = out[k].length; out[k] = out[k].slice(0, CONFIG.limit); }
   return { counts, ...out };
+}
+
+// Page Translation › Tablet (1347:5954). Each item names the rule it breaks. Read-only, like the rest of this file.
+// Names are the library layer names, as on the locked tablets (Tech Page › Final · v0.40: 1347:4435, 1347:5129).
+async function tabletRules(root, all, out) {
+  const add = (rule, n, issue) => out.tablet.push({ rule, id: n.id, name: n.name, issue });
+  const near = (a, b) => typeof a === 'number' && Math.abs(a - b) < 0.5;
+  const vis = all.filter(x => !x.hidden).map(x => x.n);
+  const MAX640 = ['Section Header', 'Hero Text Group', 'Infographic Card', 'SVG Infographic', 'FAQ Item', 'Header Text', 'Ticker Bar Content'];
+  const NOT_CARDS = ['Infographic Card'];
+  const isSection = n => /^(Vertical Segment|Hero Section)/.test(n.name);
+  const cappedAbove = n => { for (let p = n.parent; p && p !== root.parent; p = p.parent) if (p.maxWidth && p.maxWidth <= 640) return true; return false; };
+  // 1 · Source: the page frame is 768 wide
+  if (root.parent && /PAGE|SECTION/.test(root.parent.type) && /Tablet/.test(root.name) && !near(root.width, 768)) add('1 · Source', root, 'frame is ' + r2(root.width) + ' wide, not 768');
+  for (const n of vis) {
+    const sh = sizingH(n);
+    // 2 · Type: Mobile text styles only
+    if (n.type === 'TEXT' && typeof n.textStyleId === 'string' && n.textStyleId) { const st = await styleName(n.textStyleId); if (/\/D\//.test(st)) add('2 · Type and parts', n, 'Desktop text style ' + st + ' (use the /M/ style)'); }
+    // 4 · Margins: segments and the hero keep sides 24
+    if (isSection(n) && isAL(n) && (n.paddingLeft !== 24 || n.paddingRight !== 24)) add('4 · Margins', n, 'sides ' + n.paddingLeft + ' / ' + n.paddingRight + ', not 24');
+    // 5 · Max widths: Fill with a max width of 640, never a fixed 640 or 520
+    if (MAX640.includes(n.name) && n.type !== 'TEXT' && isAL(n.parent) && !cappedAbove(n) && (sh !== 'FILL' || n.maxWidth !== 640)) add('5 · Max widths', n, 'should Fill with max width 640 (now ' + sh + ', max ' + n.maxWidth + ')');
+    if (sh === 'FIXED' && isAL(n.parent) && (near(n.width, 640) || near(n.width, 520)) && n.name !== 'Gradient Film') add('5 · Max widths', n, 'fixed ' + r2(n.width) + ': Fill with a max width instead');
+    if (n !== root && 'maxWidth' in n && n.maxWidth && sh !== 'FILL' && n.type !== 'TEXT') add('5 · Max widths', n, 'max width ' + n.maxWidth + ' set but the layer is ' + sh + ', not Fill');
+    // 6 · Card grids: cards Fill, min 342, max 520; Stat Cards and Short Card Grid wrap; other card rows one per row; hero stats 160–240
+    if (n.type === 'FRAME' && / Card$/.test(n.name) && !NOT_CARDS.includes(n.name) && isAL(n.parent) && !/ Card$/.test(n.parent.name) && (sh !== 'FILL' || n.minWidth !== 342 || n.maxWidth !== 520)) add('6 · Card grids', n, 'card should Fill, min 342, max 520 (now ' + sh + ', ' + n.minWidth + ' – ' + n.maxWidth + ')');
+    if (n.name === 'Stat Frame' && isAL(n.parent) && (sh !== 'FILL' || n.minWidth !== 160 || n.maxWidth !== 240)) add('6 · Card grids', n, 'hero stat should Fill, min 160, max 240 (now ' + sh + ', ' + n.minWidth + ' – ' + n.maxWidth + ')');
+    if (['Stat Cards', 'Short Card Grid', 'Stats'].includes(n.name) && isAL(n) && n.layoutWrap !== 'WRAP') add('6 · Card grids', n, 'should be a horizontal wrap row');
+    if (isAL(n) && n.layoutMode === 'HORIZONTAL' && n.layoutWrap !== 'WRAP' && n.children.filter(c => c.visible && / Card$/.test(c.name)).length > 1) add('6 · Card grids', n, 'cards side by side: stack one per row (Stat Cards and Integration wrap)');
+    // 7 · Buttons: a pair sits side by side, horizontal, wrap, gap 16
+    if (isAL(n) && n.children.filter(c => c.visible && c.name === 'Button').length > 1 && (n.layoutMode !== 'HORIZONTAL' || n.layoutWrap !== 'WRAP' || n.itemSpacing !== 16)) add('7 · Buttons', n, 'button pair should be horizontal, wrap, gap 16 (now ' + n.layoutMode + ', ' + n.layoutWrap + ', gap ' + r2(n.itemSpacing) + ')');
+    // 9 · Min heights: none carried over from Mobile
+    if ('minHeight' in n && n.minHeight) add('9 · Min heights', n, 'min height ' + n.minHeight);
+    // 10 · Sub Footer in one row
+    if (n.name === 'Sub Footer' && 'children' in n) { const a = n.findOne(c => c.name === 'Logo Row'), b = n.findOne(c => c.name === 'Contact Row'); if (a && b && Math.abs(a.absoluteBoundingBox.y - b.absoluteBoundingBox.y) > 0.5) add('10 · Sub Footer and Footer', n, 'Logo Row and Contact Row are not in one row'); }
+    // 12 · Alignment: Polly Dark centred, Polly Luminous left
+    if (CONFIG.theme && isSection(n) && isAL(n) && n.layoutMode === 'VERTICAL') { const want = CONFIG.theme === 'dark' ? 'CENTER' : 'MIN'; if (n.counterAxisAlignItems !== want) add('12 · Alignment', n, 'section aligned ' + n.counterAxisAlignItems + ', ' + CONFIG.theme + ' is ' + want); }
+    // At 991 (Webflow's widest tablet) the content is 943: a long text with no max width above it runs that wide
+    if (n.type === 'TEXT' && sh === 'FILL' && n.width > 600) { let p = n.parent, capped = false; while (p && p !== root.parent) { if (p.maxWidth) { capped = true; break; } p = p.parent; } if (!capped) out.tablet991Info.push({ id: n.id, name: n.name, issue: 'no max width above it: runs up to 943 wide at 991' }); }
+  }
 }
 
 function texts(root) {

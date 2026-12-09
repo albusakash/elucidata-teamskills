@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.5.0
+Skill version 1.5.1
 ```
 
 **Working agreement: what I will and won't do**
@@ -66,7 +66,7 @@ After the agreement, four rules hold for the whole run:
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.5.0**
+**Skill version: 1.5.1**
 
 ## Notice (protected)
 
@@ -194,7 +194,10 @@ Luminous is never made by recolouring Dark: its parts and formats are the Lumino
 - Sub Footer in one row (Logo Row and Contact Row side by side, min 326, max 520); the Footer is the Mobile footer at the full width.
 - Keep the theme's alignment: Polly Dark centred, Polly Luminous left-aligned.
 - Always ask: a hero that differs from the Tech Page's (rule 11), and adding any part that Mobile leaves out (rule 13).
-- Compare: mode `spec` against the Mobile variants (Fill and the min and max widths set by the Tablet rules are expected, not differences), mode `fit` at 768, and side by side with the locked tablet of the same theme: Polly Dark `1347:4435`, Polly Luminous `1347:5129`.
+- Compare with `device: 'tablet'` and `theme: 'dark'` or `'luminous'` in `compare.js`:
+  - mode `spec` against the Mobile variants: widths, min and max widths, wraps and row direction set by the Tablet rules go in `tabletExpected`, not in the differences; every other difference counts as usual;
+  - mode `fit` at 768: besides the usual lists, `fit › tablet` checks the Tablet rules (768 frame, Mobile type only, sides 24, max widths 640 never fixed, cards 342–520, hero stats 160–240, wrap rows, button pairs, no min heights, Sub Footer in one row, theme alignment). Each item names its rule. It must be empty, apart from items you ask about. `tablet991Info` lists long texts with no max width above them, which run 943 wide at 991: report them, don't fix them unasked;
+  - side by side with the locked tablet of the same theme: Polly Dark `1347:4435`, Polly Luminous `1347:5129`.
 
 For each build, run this loop:
 1. **Build, section by section,** following `templates/build-checklist.md` for every section: clone the Format, clone each Must part in its variant, lay them out as the Example and the card grid say, pour in the content. Library translation sections follow Library translation · when no template matches. Post one progress line after each section, for example `✓ Capabilities · 3 Stat Cards · 41 layers · compare 0`, and name every write first (hard limit 5).
@@ -258,4 +261,4 @@ Each session writes only to its own frame, so several people can work at the sam
 - Hidden layers ignore sizing changes: show, set, hide again.
 - A Tag's text layer is also named "Label": target buttons by their Button frame.
 - `strokesIncludedInLayout = false` on every auto layout frame you create or touch.
-- **Tablet widths:** set `layoutSizingHorizontal = 'FILL'` first, then `minWidth` / `maxWidth` on that child (640, or 342 and 520 for cards). Never `resize()` to 640 or 520. Two-column rows use `layoutWrap = 'WRAP'` with `itemSpacing` and `counterAxisSpacing` set to the theme's gap. In `compare.js` set `device: 'tablet'`.
+- **Tablet widths:** set `layoutSizingHorizontal = 'FILL'` first, then `minWidth` / `maxWidth` on that child (640, or 342 and 520 for cards). Never `resize()` to 640 or 520. Two-column rows use `layoutWrap = 'WRAP'` with `itemSpacing` and `counterAxisSpacing` set to the theme's gap. In `compare.js` set `device: 'tablet'` and the `theme`.
