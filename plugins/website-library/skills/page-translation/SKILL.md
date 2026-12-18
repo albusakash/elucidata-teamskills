@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.6.0
+Skill version 1.7.0
 ```
 
 **Working agreement: what I will and won't do**
@@ -66,7 +66,7 @@ After the agreement, four rules hold for the whole run:
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.6.0**
+**Skill version: 1.7.0**
 
 ## Notice (protected)
 
@@ -155,6 +155,7 @@ Once the user confirms, make this session's Usage log frame (Usage log › 1, be
 Follow Page Translation › First pass (`972:72`):
 1. **Study the reference** in the Ground rules reference order: library variables → components and Organisms → logged final pages. Read only what this page uses: the parts through the **Parts index** (`973:2`), the Organisms formats and examples for its sections, and changelog rows after v0.40 that touch them. When the page has icons or names a product, also read Iconography (`14:10`, `Doc / Iconography` `1207:3`): the Glyph and locked drawing sizes, the 10% rule, the Stroke row and the product marks.
 2. **Audit the page**, including section names against their own tag or heading, render issues, values off the primitive scale, and infographics (check the changelog, Infographics `276:22`, Page Translation and Migration for newer rules first). Run `scripts/compare.js` in mode `fit` on the original frame: its text list (forced breaks, double spaces, spaces before a break) feeds General flags, and its overflow list feeds Render, marked "from your original". Icons: check (a) a label that names a product (Polly, Polly KG, Polly Scout, Polly Xtract, Polly Pipelines, Omix, Polly Lens) with another icon beside it, and (b) drawings more than 10% off the locked drawing size for their slot that will be scaled and have lines. Both go in the reply under B · Icons, never decided: (a) as a question, recommending the product's mark from Iconography › Product icons; (b) listed, with the note that their line weight is your call and is asked after the build's reviews (a sample review is suggested then, and made only if you confirm).
+   Infographics: this skill decides what happens to them on the page. To make, restyle or check the graphic itself, when the user asks, use the separate **luminous-infographics** skill in this plugin (skill by Akash Gupta; infographic system by Abhishek Sinha). Never run it on its own initiative.
 3. **Match each section, in this order** (First pass › 2):
    1. exact match to a template section (a fixed section, or a segment type by fill, stroke, padding and gap);
    2. content and properties roughly match: recommend reforming it into that library section. This is always the first suggestion, and it is the user's call;

@@ -1,4 +1,12 @@
-# Elucidata's Website Library Correction and Translation Skill
+# Elucidata's Website Library Skills
+
+Two skills in one plugin, `website-library`:
+- **page-translation**: Elucidata's Website Library Correction and Translation Skill (below).
+- **luminous-infographics**: website infographics in Polly Luminous colours. Skill by Akash Gupta; infographic system by Abhishek Sinha. See [Luminous infographics](#luminous-infographics-second-skill-from-170).
+
+Installing or updating the plugin gives you both.
+
+## Page translation
 
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta. See [NOTICE](NOTICE).
