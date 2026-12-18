@@ -1,7 +1,7 @@
 {
   "name": "website-library",
-  "version": "1.6.0",
-  "description": "Elucidata's Website Library Correction and Translation Skill: corrects a Polly Dark web page against the Website Design Library in Figma and translates it into Polly Dark and Polly Luminous, Desktop, Tablet and Mobile. Created by Akash Gupta.",
+  "version": "1.7.0",
+  "description": "Elucidata's Website Library skills: page-translation corrects a Polly Dark web page against the Website Design Library in Figma and translates it into Polly Dark and Polly Luminous, Desktop, Tablet and Mobile; luminous-infographics makes website infographics in Polly Luminous colours (infographic system by Abhishek Sinha). Created by Akash Gupta.",
   "author": {
     "name": "Akash Gupta",
     "email": "akash.gupta@elucidata.io"

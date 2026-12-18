@@ -1,0 +1,22 @@
+type: network
+kicker: Polly knowledge graph · disease subgraph
+title: One target, ten kinds of evidence, one path to a drug
+center: {id: center, label: EHMT2, caption: Target}
+nodes:
+  - {id: protein, label: Protein}
+  - {id: complex, label: Protein complex}
+  - {id: process, label: Biological process}
+  - {id: component, label: Cellular component}
+  - {id: drug, label: Drug}
+  - {id: disease, label: Disease}
+  - {id: cell, label: Cell line}
+  - {id: tissue, label: Tissue}
+  - {id: pathway, label: Pathway}
+  - {id: function, label: Molecular function}
+links:
+  - [complex, protein, has subunit]
+  - [complex, process]
+  - [component, process]
+  - [cell, tissue, derived from]
+  - [disease, drug, treated by]
+highlight: [center, disease, drug]

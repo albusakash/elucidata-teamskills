@@ -1,0 +1,15 @@
+type: cycle
+kicker: Polly KG
+title: Every six months, a checked release you approve replaces your copy
+center: {caption: Every, label: 6 months}
+stages:
+  - {label: Sources released, kind: public, icon: refresh, note: Each public source tracked by release}
+  - label: Graph rebuilt
+    icon: network
+    note: Mapped to MONDO, GO and HPO
+  - {label: Quality checks, icon: verified, note: We check every release}
+  - {label: You approve, kind: expert, icon: users, note: Before it replaces your copy}
+  - label: Your copy updated
+    kind: outcome
+    icon: check
+    note: A dedicated, versioned copy

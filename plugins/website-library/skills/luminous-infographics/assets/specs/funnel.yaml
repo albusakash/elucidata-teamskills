@@ -1,0 +1,16 @@
+type: funnel
+kicker: Polly Scout · rare disease
+title: One scouting session found datasets filed under the condition’s other name
+steps:
+  - kind: proprietary
+    tag: Criteria collected
+    title: Kabuki syndrome, four omics modalities
+    body: Single-cell, bulk RNA-seq, spatial transcriptomics and proteomics. Scope, inclusion criteria and known aliases agreed in one call.
+  - kind: polly
+    tag: Search and score
+    title: Full corpus searched and scored per criterion
+    body: Synonym expansion (Kabuki syndrome ↔ Niikawa-Kuroki syndrome) surfaced datasets indexed only under the alternate name.
+  - kind: outcome
+    tag: Delivered
+    title: 10 of 16 known datasets found
+    body: Ranked, filterable and exportable in the same session.

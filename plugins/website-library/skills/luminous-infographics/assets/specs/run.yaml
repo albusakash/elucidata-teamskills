@@ -1,0 +1,18 @@
+type: run
+kicker: Polly KG · cross-species case
+title: A cross-species graph turned fragmented omics into five high-confidence targets
+input:
+  tag: Starting point
+  label: Proprietary multi-omics
+  kind: proprietary
+  icon: molecule
+  caption: Fragmented across studies, not queryable with human disease evidence
+steps:
+  - {tag: Harmonize, label: "Compute, Scout and Xtract", icon: pipelines, chips: [Base-KG schema, 10+ public sources]}
+  - {tag: Build, label: Cross-species Polly KG, icon: network, chips: [Organism to human]}
+  - {tag: Score, label: Custom scoring, icon: gauge, chips: [Disease relevance, Conservation, Druggability]}
+result:
+  value: "5"
+  unit: high-confidence targets
+  source: Cross-species case study
+  caption: Each with a per-candidate evidence trail

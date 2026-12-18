@@ -1,0 +1,11 @@
+type: swimlane
+kicker: Program delivery
+title: Our team builds and scores the evidence; your team makes the call
+lanes:
+  - {id: yours, label: Your team, kind: expert}
+  - {id: ours, label: Our team, kind: polly}
+steps:
+  - {label: Frame the question, lane: all, icon: chat, note: The hypothesis and the data you bring}
+  - {label: Build the evidence base, lane: ours, icon: database, note: Your data plus harmonized public sources}
+  - {label: Score and report, lane: ours, icon: aiChart, note: "About 20,000 genes to about 20"}
+  - {label: Make the call, lane: yours, icon: flag, note: Ranked targets with full context}

@@ -1,0 +1,29 @@
+type: hub
+kicker: Polly Xtract
+title: Documents from anywhere become source-linked, AI-ready tables
+core:
+  label: Polly Xtract
+  caption: AI-powered data extraction
+  icon: product:polly-xtract
+capabilities:
+  - {label: Ingestion and parsing, icon: pipelines}
+  - {label: Entity extraction, icon: ai}
+  - {label: Knowledge lookup, icon: search}
+  - {label: Ontology mapping, icon: network}
+  - {label: Schema generation, icon: table}
+  - {label: Quality control, icon: verified}
+inputs:
+  label: From any source
+  kind: proprietary
+  items:
+    - {label: "PDFs, native and scanned", icon: document}
+    - {label: Word documents and spreadsheets, icon: table}
+    - {label: "Clinical protocols, CRO reports", icon: reviewerTasks}
+    - {label: EMR and EHR exports, icon: idCard}
+    - {label: "GEO datasets, publications", icon: molecule, kind: public}
+outputs:
+  label: What you get
+  kind: outcome
+  items:
+    - {label: "Uniform, ontology-mapped tables", icon: table}
+    - {label: Every value linked to its source, icon: attach}

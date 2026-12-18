@@ -1,0 +1,17 @@
+type: anatomy
+kicker: Polly KG
+title: Every claim is its own node and records six things about its evidence
+object: {from: Gene, relation: causes disease, to: Disease, caption: One claim}
+parts:
+  - {label: Type, icon: list, example: One of 19 relationship types}
+  - {label: Direction, icon: flow, example: Which entity acts on which}
+  - label: Polarity
+    icon: trend
+    example: Positive, negative or unresolved
+  - label: Certainty
+    icon: gauge
+    example: Established, probable or speculative
+  - label: Qualifiers
+    icon: config
+    example: Species, evidence type, negation
+  - {label: Source, icon: document, example: The paper and the sentence}

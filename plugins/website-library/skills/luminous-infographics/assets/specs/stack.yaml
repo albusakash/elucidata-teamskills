@@ -1,0 +1,16 @@
+type: stack
+kicker: Polly knowledge graph
+title: Each program’s evidence sits on a shared public foundation
+side:
+  label: Human-in-the-loop quality control
+  kind: expert
+layers:
+  - kind: polly
+    title: Base Polly KG
+    items: [NCBI, RCSB, Open Targets, Reactome, Human Protein Atlas, GTEx, PubMed, DrugBank, PMC]
+  - kind: public
+    title: Disease and tissue context
+    items: [GEO, TCGA, cBioPortal, DepMap, Cancer Hallmarks, CCLE]
+  - kind: proprietary
+    title: Highly relevant to your program
+    items: [Internal, Proprietary]

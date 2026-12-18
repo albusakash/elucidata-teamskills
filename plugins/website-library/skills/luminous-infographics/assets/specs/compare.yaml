@@ -1,0 +1,19 @@
+type: compare
+kicker: Polly Atlas
+title: A data lake keeps raw files; an Atlas keeps tables on your schema
+verb: structured into
+before:
+  label: Data lake
+  caption: Raw files
+  shape: pile
+  items: [Omics files, Clinical data, EMRs, PDFs, Imaging, Assay data]
+  points: [Stored as they arrive]
+after:
+  label: Polly Atlas
+  kind: polly
+  icon: "product:omix"
+  caption: Structured
+  shape: grid
+  schema: Schema your team defines
+  items: [Omics, Clinical, Patient records, Imaging, Assay data]
+  points: [Sub-50ms queries, Ready for ML training, "EMRs, PDFs and imaging stay linked"]

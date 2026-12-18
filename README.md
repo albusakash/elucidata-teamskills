@@ -51,6 +51,14 @@ Throughout the run the AI keeps one Usage log frame for your session in Read Me 
 
 The library itself is read-only: the AI only works on your page, its own Usage log frame, and the Translated pages row.
 
+## Luminous infographics (second skill, from 1.7.0)
+The same plugin also holds **luminous-infographics**, a separate skill that only makes website infographics in Polly Luminous colours. The skill is by Akash Gupta; the infographic system inside it (ten types, their rules, the spec format and the renderer) is built by **Abhishek Sinha** (abhishek.sinha@elucidata.io). It is not part of page translation and doesn't change it.
+
+- **Use:** ask for an infographic ("make a flow infographic for this process", "which infographic type fits this?"), or type `/website-library:luminous-infographics`.
+- **What it does:** decides whether a section should be an infographic, picks the type, writes a short spec, renders it at 1440 / 768 / 390 and fixes every warning. Only when you ask, it brings it into Figma with every colour linked to its Luminous style.
+- **Needs:** Python 3 and a browser for the renderer (it loads its fonts and a YAML reader from the web); the Figma connector for the Figma step.
+- **Codex:** copy `plugins/website-library/skills/luminous-infographics` into Codex's skills folder, as for page translation.
+
 ## Releasing a new version (owner)
 1. Change the files and raise `version` in `plugins/website-library/.claude-plugin/plugin.json`, in `.claude-plugin/marketplace.json`, and in `SKILL.md` (the "Skill version" lines and the banner).
 2. Run `claude plugin validate .` and push.

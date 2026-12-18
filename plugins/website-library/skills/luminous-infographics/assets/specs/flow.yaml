@@ -1,0 +1,17 @@
+type: flow
+kicker: Polly Scout
+title: Three agents turn your criteria into a scored, filterable dataset table
+groups:
+  - label: Data sources
+    kind: public
+    items: [PubMed Central, GEO, PRIDE, ArrayExpress, NCBI, MONDO]
+stages:
+  - {label: Intent parsing, icon: chat, group: Agents, note: Plain-language criteria become one query, gate: You confirm the query}
+  - {label: Search, icon: search, group: Agents, note: Several passes to maximize recall}
+  - {label: Evaluation, icon: gauge, group: Agents, note: Every dataset scored per criterion}
+loop: {from: 3, to: 3, label: Weak results re-scored}
+output:
+  label: Scored results
+  kind: outcome
+  icon: table
+  caption: Exports as CSV to curation or Polly Xtract
