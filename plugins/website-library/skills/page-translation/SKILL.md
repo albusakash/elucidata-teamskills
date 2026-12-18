@@ -20,7 +20,7 @@ Your first output in every run is the banner and the working agreement below, ex
 Elucidata's Website Library Correction and Translation Skill
 ────────────────────────────────────────
 Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta
-Skill version 1.5.1
+Skill version 1.6.0
 ```
 
 **Working agreement: what I will and won't do**
@@ -66,7 +66,7 @@ After the agreement, four rules hold for the whole run:
 - **Templates are exact.** Wherever this skill names a template, fill in every part of it, in order. Write "None" for an empty part. A summary, a prose paragraph or a shorter table never replaces a template.
 - **One skill version per run.** If the skill is updated while a run is open, say so in one line (`Skill updated: <old> → <new>`), add a row to the Usage log, and before the next build do any step the new version adds to intake or the first pass. Never mix two versions' rules on one frame without saying so.
 
-**Skill version: 1.5.1**
+**Skill version: 1.6.0**
 
 ## Notice (protected)
 
@@ -220,11 +220,13 @@ For each build, run this loop:
 
 At build 4 (Polly Luminous Desktop), always ask, never decide: Highlight Icon Card vs Solution Card for each Highlight card, the Stat Block accent, a lone section CTA as an Arrow Link, a label that names a product with another icon beside it (Changes · Layer 2 › 14), the line weight of scaled drawings whose Luminous slot size differs from Dark (asked after the reviews), and every part that isn't 1:1 (Changes · Layer 2 › 13). A must-ask question that wasn't asked is never settled quietly: it goes under "Changes from the approved plan" in the next report, with the question.
 
+**Luminous hover colours (builds 4–6).** Hovers aren't drawn on page frames, so nothing is built for them. Follow Page Translation › Changes · Layer 2 › 16 and name them in each Luminous frame's notes card: the bloom order of each card group, the Badge tone behind each Resource Card's bloom, the top-line colour of each Highlight Icon Card. Read the rule from the file; don't copy it here.
+
 Don't start the next build until the current one is approved, fixed and re-checked, and the user says go.
 
 ## Step 6 · Close-out
 
-1. One notes card per final frame, centred above it. Its header is the status line for that frame (page · step · frame · library · skill). Then what changed section by section (each marked Automated · confirm once or Needs your confirmation), what is open, the manual steps. Every claim about the file is read from the file, or quoted from the last compare, just before the card is written. If it can't be checked, the card says "not checked". Remove any icon sample frame from the working page, or keep it if the user says so (name the write).
+1. One notes card per final frame, centred above it. Its header is the status line for that frame (page · step · frame · library · skill). Then what changed section by section (each marked Automated · confirm once or Needs your confirmation), on Luminous frames the hover colours (Changes · Layer 2 › 16), what is open, the manual steps. Every claim about the file is read from the file, or quoted from the last compare, just before the card is written. If it can't be checked, the card says "not checked". Remove any icon sample frame from the working page, or keep it if the user says so (name the write).
 2. Close the session's Usage log frame in both places (Usage log › 4).
 3. Show the Translated pages row (`templates/session-log.md` › 3). After the user's yes, add it.
 4. List the library requests for Akash Gupta.

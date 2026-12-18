@@ -40,7 +40,7 @@ Icon sizes follow the 10% rule against the locked drawing size; line weight afte
 ### D · {{Section name, by content}}
 Only the items that need your call, grouped in this order; leave out empty categories. A section with nothing to decide is one line: `E · {{Section}} · nothing to decide`.
 
-**Parts** · **Naming** · **Typography** · **Colour** · **Spacing & shape** (padding, gap, width, Fill/Hug, alignment, radius, stroke weight, shadows) · **Render** (from your original / from the build)
+**Parts** · **Naming** · **Typography** · **Colour** (Luminous builds: the hover colours too, Changes · Layer 2 › 16) · **Spacing & shape** (padding, gap, width, Fill/Hug, alignment, radius, stroke weight, shadows) · **Render** (from your original / from the build)
 - D1 {{layer (link)}} · {{what's wrong, quoted}} → {{should be: locked layer named and quoted, or nearest primitive and difference %}}. *Recommended:* {{answer}}.
 
 ### E, F … · one block per remaining section, in page order

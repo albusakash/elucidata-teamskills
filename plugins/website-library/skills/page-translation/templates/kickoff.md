@@ -51,7 +51,7 @@ Only the items that need your call, grouped in this order; leave out empty categ
 **Naming**
 - D2 section · "{{current name}}" → "{{Vertical Segment <type> - <Content> Section / Section - <Content>}}" · {{name against tag or heading}}. *Recommended:* {{answer}}.
 
-**Typography** · **Colour** · **Spacing & shape** (padding, gap, width, Fill/Hug, alignment, radius, stroke weight, shadows)
+**Typography** · **Colour** (Luminous builds: the hover colours too, Changes · Layer 2 › 16) · **Spacing & shape** (padding, gap, width, Fill/Hug, alignment, radius, stroke weight, shadows)
 - D3 {{layer (link)}} · {{quoted value}} → {{nearest primitive or library value}} ({{difference %}}) · design decision. *Recommended:* {{answer}}.
 
 **Render** (clipped or overflowing text, overlaps, missing images, icons that don't show)
