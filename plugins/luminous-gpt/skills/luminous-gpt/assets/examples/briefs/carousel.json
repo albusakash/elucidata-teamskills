@@ -1,0 +1,70 @@
+{
+ "format": "portrait",
+ "slides": [
+  {
+   "style": "dots",
+   "drawing": "cell",
+   "headline": "How to judge a drug target"
+  },
+  {
+   "style": "outline",
+   "headline": "Start with three questions",
+   "items": [
+    [
+     "Is it linked to the disease?",
+     "Look for more than one study."
+    ],
+    [
+     "Can a drug reach it?",
+     "Check what has been tried before."
+    ],
+    [
+     "Is it safe to change?",
+     "Look at what else it controls."
+    ]
+   ]
+  },
+  {
+   "style": "glass",
+   "headline": "A link is not a cause",
+   "support": "“Associated with” shows a connection. “Causes” is a bigger claim, and it needs stronger proof."
+  },
+  {
+   "style": "number",
+   "kicker": "What good evidence saves",
+   "number": "6",
+   "unit": "months",
+   "support": "to assess 10 AML differentiation targets. The typical time is 15 to 24 months."
+  },
+  {
+   "style": "plain",
+   "headline": "Always keep the source",
+   "support": "A claim you can trace is worth more than one you can only repeat.",
+   "rows": [
+    [
+     "Claim",
+     "Gene A is linked to disease B"
+    ],
+    [
+     "Sentence",
+     "The exact line it came from"
+    ],
+    [
+     "Paper",
+     "Title, journal and year"
+    ],
+    [
+     "Still missing",
+     "What has not been tested yet"
+    ]
+   ]
+  },
+  {
+   "style": "deep",
+   "full": true,
+   "kicker": "Weighing a target right now?",
+   "headline": "Bring us the decision in front of you",
+   "support": "elucidata.io"
+  }
+ ]
+}

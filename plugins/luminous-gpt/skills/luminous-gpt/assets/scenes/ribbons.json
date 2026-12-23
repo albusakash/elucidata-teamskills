@@ -1,0 +1,36 @@
+{
+ "about": "Three flowing strands. For data pipelines and things that move in order.",
+ "camera": {
+  "distance": 3.4,
+  "zoom": 1180,
+  "x": 540,
+  "y": 850,
+  "tilt": [
+   -14,
+   -10,
+   -1
+  ],
+  "focus": [
+   0.3,
+   0,
+   0.2
+  ],
+  "sharp": 0.55,
+  "blur": 0.045
+ },
+ "density": 0.85,
+ "ribbons": [
+  {
+   "y": 0.36,
+   "colour": "purple"
+  },
+  {
+   "y": 0,
+   "colour": "pink"
+  },
+  {
+   "y": -0.36,
+   "colour": "cyan"
+  }
+ ]
+}

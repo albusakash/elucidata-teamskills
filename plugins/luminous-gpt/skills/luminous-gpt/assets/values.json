@@ -1,0 +1,410 @@
+{
+ "version": "0.1.0-beta.1",
+ "ramps": {
+  "Purple": {
+   "50": "#F8F5FF",
+   "100": "#F0EAFF",
+   "200": "#E2D7FE",
+   "300": "#D0BCFF",
+   "400": "#BD9CFF",
+   "500": "#A979FA",
+   "600": "#8E42EE",
+   "700": "#7D34D5",
+   "800": "#631DAE",
+   "900": "#490388",
+   "950": "#320360"
+  },
+  "Orange": {
+   "50": "#FFF5ED",
+   "100": "#FFE9D9",
+   "200": "#FED5B4",
+   "300": "#FFB77B",
+   "400": "#F78E12",
+   "500": "#DC7D08",
+   "600": "#BA6908",
+   "700": "#975403",
+   "800": "#764103",
+   "900": "#562E01",
+   "950": "#3C1E01"
+  },
+  "Red": {
+   "50": "#FFF4F3",
+   "100": "#FFE8E5",
+   "200": "#FFD1CD",
+   "300": "#FEB2AC",
+   "400": "#FD8B84",
+   "500": "#F2635E",
+   "600": "#E11D2E",
+   "700": "#C30020",
+   "800": "#980317",
+   "900": "#71000E",
+   "950": "#4F0107"
+  },
+  "Mustard": {
+   "50": "#FEF6E8",
+   "100": "#FAECD2",
+   "200": "#F4DBAC",
+   "300": "#E9C37A",
+   "400": "#D9A21B",
+   "500": "#C18F12",
+   "600": "#A47801",
+   "700": "#846108",
+   "800": "#674A01",
+   "900": "#4A3503",
+   "950": "#332300"
+  },
+  "Green": {
+   "50": "#EAFDE9",
+   "100": "#D7F9D5",
+   "200": "#B4F1B2",
+   "300": "#84E483",
+   "400": "#24CF35",
+   "500": "#06B824",
+   "600": "#079B1E",
+   "700": "#017E15",
+   "800": "#03620F",
+   "900": "#014708",
+   "950": "#013004"
+  },
+  "Blue": {
+   "50": "#F3F7FF",
+   "100": "#E7EEFF",
+   "200": "#D0DEFF",
+   "300": "#B2C8FE",
+   "400": "#91AEFC",
+   "500": "#7192F4",
+   "600": "#5276EB",
+   "700": "#3C5DE2",
+   "800": "#2740B1",
+   "900": "#182A8B",
+   "950": "#0D1769"
+  },
+  "Cyan": {
+   "50": "#ECFAFE",
+   "100": "#D9F3FA",
+   "200": "#B8E7F4",
+   "300": "#8BD7E9",
+   "400": "#4FC2DC",
+   "500": "#06B6D4",
+   "600": "#0C8FA7",
+   "700": "#047488",
+   "800": "#055A69",
+   "900": "#02414D",
+   "950": "#012C35"
+  },
+  "Pink": {
+   "50": "#FFF3F7",
+   "100": "#FFE6EF",
+   "200": "#FFCFE0",
+   "300": "#FFADCD",
+   "400": "#FC84B7",
+   "500": "#EC4899",
+   "600": "#D43A88",
+   "700": "#B1256E",
+   "800": "#8F0E55",
+   "900": "#6A023E",
+   "950": "#4A022A"
+  },
+  "Neutral": {
+   "50": "#FBF9FF",
+   "100": "#F3F1FA",
+   "200": "#E7E5ED",
+   "300": "#D5D3DB",
+   "400": "#B8B6BE",
+   "500": "#939199",
+   "600": "#6F6D75",
+   "700": "#514D5B",
+   "800": "#393642",
+   "900": "#282430",
+   "950": "#1B1726"
+  }
+ },
+ "white": "#FFFFFF",
+ "impactOrange": "#E86A0C",
+ "roles": {
+  "ink": "Neutral/950",
+  "supporting": "Neutral/800",
+  "lightestReadingText": "Neutral/700",
+  "label": "Purple/700",
+  "brand": "Purple/600",
+  "deep": "Purple/900",
+  "logo": "#501899",
+  "iconAlone": "#8E42EE"
+ },
+ "grounds": {
+  "dots": {
+   "linear": [
+    "#F8F8F8 0%",
+    "#FFFFFF 62%",
+    "#F7F6F9 100%"
+   ],
+   "angle": 165,
+   "glow": "white 85% to 0%, from the top left"
+  },
+  "cards": [
+   "#FFFFFF",
+   "#F3F1FA"
+  ],
+  "outlineCard": "white at the top left to #F2F1F5"
+ },
+ "dotShades": {
+  "order": [
+   "deeper",
+   "warmer",
+   "cooler"
+  ],
+  "deeper": [
+   "Purple",
+   "Pink",
+   "Cyan"
+  ],
+  "warmer": [
+   "Purple",
+   "Pink",
+   "Orange"
+  ],
+  "cooler": [
+   "Purple",
+   "Blue",
+   "Cyan"
+  ]
+ },
+ "families": {
+  "everydayOrder": [
+   "dawn",
+   "clear",
+   "bloom",
+   "fresh",
+   "warm"
+  ],
+  "popOrder": [
+   "fresh",
+   "clear",
+   "bloom",
+   "dawn",
+   "warm"
+  ],
+  "recipe": "base colour, then three soft radial lights: top left, right edge, bottom right",
+  "dawn": [
+   "Purple/100",
+   "Purple/400",
+   "Pink/300",
+   "Orange/300"
+  ],
+  "clear": [
+   "Blue/50",
+   "Cyan/300",
+   "Blue/300",
+   "Purple/300"
+  ],
+  "bloom": [
+   "Pink/50",
+   "Pink/400",
+   "Purple/300",
+   "Pink/200"
+  ],
+  "fresh": [
+   "Green/50",
+   "Cyan/300",
+   "Green/300",
+   "Mustard/200"
+  ],
+  "warm": [
+   "Orange/50",
+   "Orange/300",
+   "Pink/300",
+   "Mustard/300"
+  ]
+ },
+ "cards": {
+  "radius": 28,
+  "padding": "56 to 64",
+  "neutralShadow": "0 28px 70px -10px rgba(27,23,38,.09)",
+  "outline": {
+   "width": 4,
+   "stops": [
+    "Purple/600",
+    "Pink/400",
+    "Orange/300"
+   ],
+   "direction": "top left to bottom right"
+  },
+  "glass": {
+   "figma": {
+    "effect": "GLASS",
+    "lightIntensity": 0.9,
+    "lightAngle": -45,
+    "refraction": 0.9,
+    "depth": 70,
+    "dispersion": 0.2,
+    "radius": 24,
+    "fill": "white 50%",
+    "corner": 44
+   },
+   "css": "backdrop-filter with an SVG displacement map in Chrome and Edge, plain blur elsewhere"
+  }
+ },
+ "type": {
+  "headline": [
+   "Space Grotesk",
+   400,
+   96,
+   1.05,
+   -0.02
+  ],
+  "title": [
+   "Space Grotesk",
+   400,
+   72,
+   1.08,
+   -0.02
+  ],
+  "subtitle": [
+   "Space Grotesk",
+   400,
+   48,
+   1.15,
+   -0.01
+  ],
+  "body": [
+   "Inter",
+   400,
+   34,
+   1.45,
+   0
+  ],
+  "label": [
+   "JetBrains Mono",
+   400,
+   28,
+   1.2,
+   0.04
+  ],
+  "number": [
+   "JetBrains Mono",
+   400,
+   160,
+   1,
+   -0.03
+  ]
+ },
+ "documentType": {
+  "cover": [
+   "Space Grotesk",
+   400,
+   52,
+   1.05,
+   -0.02
+  ],
+  "heading": [
+   "Space Grotesk",
+   400,
+   34,
+   1.15,
+   -0.02
+  ],
+  "subheading": [
+   "Space Grotesk",
+   500,
+   24,
+   1.2,
+   -0.01
+  ],
+  "lede": [
+   "Inter",
+   400,
+   19,
+   1.6,
+   0
+  ],
+  "body": [
+   "Inter",
+   400,
+   16,
+   1.55,
+   0
+  ],
+  "small": [
+   "Inter",
+   400,
+   14,
+   1.45,
+   0
+  ],
+  "label": [
+   "JetBrains Mono",
+   400,
+   14,
+   1.2,
+   0.04
+  ]
+ },
+ "formats": {
+  "portrait": {
+   "size": [
+    1080,
+    1350
+   ],
+   "margin": 76,
+   "min": 28
+  },
+  "square": {
+   "size": [
+    1440,
+    1440
+   ],
+   "margin": 100,
+   "min": 36
+  },
+  "story": {
+   "size": [
+    1080,
+    1920
+   ],
+   "margin": 76,
+   "safeTopBottom": 250,
+   "min": 28
+  },
+  "header": {
+   "size": [
+    1200,
+    630
+   ],
+   "margin": 60,
+   "min": 28
+  },
+  "deck": {
+   "size": [
+    1920,
+    1080
+   ],
+   "margin": 128,
+   "min": 28
+  },
+  "a4": {
+   "size": [
+    794,
+    1123
+   ],
+   "margin": 76,
+   "min": 14
+  }
+ },
+ "space": [
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  28,
+  32,
+  40,
+  48,
+  56,
+  64,
+  72,
+  88,
+  120
+ ]
+}

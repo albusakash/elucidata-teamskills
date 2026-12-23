@@ -1,0 +1,26 @@
+{
+ "format": "portrait",
+ "set": false,
+ "slides": [
+  {
+   "style": "shape",
+   "shape": "target",
+   "headline": "Aim at one thing"
+  },
+  {
+   "style": "shape",
+   "shape": "link",
+   "headline": "Where two facts meet"
+  },
+  {
+   "style": "shape",
+   "shape": "evidence",
+   "headline": "Evidence adds up"
+  },
+  {
+   "style": "shape",
+   "shape": "candidate",
+   "headline": "Find the one that matters"
+  }
+ ]
+}

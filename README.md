@@ -1,4 +1,10 @@
-# Elucidata's Website Library Skills
+# Elucidata's Team Skills
+
+Two plugins you can install separately:
+- **`website-library`**: website pages and website infographics (two skills, below).
+- **`luminous-gpt`** (beta): posts, carousels, stories, blog headers, white papers and deck slides. See [Luminous GPT](#luminous-gpt-beta).
+
+## Website Library
 
 Two skills in one plugin, `website-library`:
 - **page-translation**: Elucidata's Website Library Correction and Translation Skill (below).
@@ -67,10 +73,44 @@ The same plugin also holds **luminous-infographics**, a separate skill that only
 - **Needs:** Python 3 and a browser for the renderer (it loads its fonts and a YAML reader from the web); the Figma connector for the Figma step.
 - **Codex:** copy `plugins/website-library/skills/luminous-infographics` into Codex's skills folder, as for page translation.
 
+## Luminous GPT (beta)
+
+────────────────────────────────────────
+Created by Akash Gupta · akash.gupta@elucidata.io · 96819 88824 · © 2026 Akash Gupta. See [NOTICE](plugins/luminous-gpt/NOTICE).
+
+Version **0.1.0-beta.1**. This is a test version, not the final one. GPT stands for General Purpose Transformer: it turns any brief, draft or old design into a Luminous one. It is a separate plugin and does not change page translation.
+
+**Install**
+
+```bash
+claude plugin marketplace add albusakash/elucidata-teamskills
+```
+
+```bash
+claude plugin install luminous-gpt@elucidata-teamskills
+```
+
+Already added the marketplace? Run `claude plugin marketplace update elucidata-teamskills` first. Then start a new session.
+
+**Use it.** Just say what you need, or type `/luminous-gpt:luminous-gpt`:
+- "We want a LinkedIn carousel. Here is the content."
+- "I need a post for Diwali."
+- "Make this old post Luminous."
+- "Is this design any good?"
+
+**What it does.** It works out whether to create, convert or critique, asks only what is missing, agrees the text amount with you, designs, checks its own work, and hands over the images with alt text and anything to confirm. The marketing team checks the final design.
+
+**Needs.** Claude Code. To make images without Figma: Python 3.8 or newer, and Chrome or Edge. To build editable designs: the Figma connector. Built and tested on a Mac; Windows and Linux are not tested yet.
+
+**Look first.** Finished examples are in [`assets/examples`](plugins/luminous-gpt/skills/luminous-gpt/assets/examples). The rules are in [`rulebook.md`](plugins/luminous-gpt/skills/luminous-gpt/references/rulebook.md).
+
+**Feedback.** Send Akash Gupta the brief, the result and what felt wrong.
+
 ## Releasing a new version (owner)
 1. Change the files and raise `version` in `plugins/website-library/.claude-plugin/plugin.json`, in `.claude-plugin/marketplace.json`, and in `SKILL.md` (the "Skill version" lines and the banner).
 2. Run `claude plugin validate .` and push.
 3. Change **Read Me › Usage log › Current skill version** in the library (node `976:9`) to the new version, so running copies ask to update.
+   This step is for `website-library` only. For `luminous-gpt`, raise the version in its `plugin.json`, in `marketplace.json`, in `SKILL.md` (the banner), in `assets/values.json` and in this README.
 4. If the report or reply format changed, replace the dated copy on Page Translation › Report format · confirmed and add a changelog row.
 
 ## Contents
@@ -89,6 +129,16 @@ plugins/website-library/
     templates/self-check.md
     templates/report.md
     templates/session-log.md
+plugins/luminous-gpt/
+  .claude-plugin/plugin.json
+  NOTICE
+  skills/luminous-gpt/
+    SKILL.md
+    references/            rules, formats, cards, dots, shapes, occasions, company, decisions
+    scripts/make.py        makes the images
+    scripts/draw.py        draws new data-dot pictures
+    scripts/check.py       measures a design
+    assets/                values, drawings, scenes, logos, icons, fonts, examples
 NOTICE
 README.md
 ```

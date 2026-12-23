@@ -1,0 +1,19 @@
+{
+ "format": "deck",
+ "slides": [
+  {
+   "style": "shape",
+   "shape": "target",
+   "label": "Target discovery",
+   "headline": "Aim at one thing",
+   "support": "Start wide, then narrow down until one target is left."
+  },
+  {
+   "style": "deep",
+   "full": true,
+   "kicker": "Next step",
+   "headline": "Bring us the decision in front of you",
+   "support": "elucidata.io"
+  }
+ ]
+}

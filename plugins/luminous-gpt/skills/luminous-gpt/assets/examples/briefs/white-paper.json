@@ -1,0 +1,32 @@
+{
+ "format": "a4",
+ "slides": [
+  {
+   "style": "doc-cover",
+   "drawing": "cell",
+   "label": "White paper",
+   "headline": "A practical guide to target evidence",
+   "support": "For R&D and data teams"
+  },
+  {
+   "style": "doc-page",
+   "label": "1 · Reading the evidence",
+   "headline": "Where the evidence comes from",
+   "support": "Good targets rarely come from one study. They come from many small facts that agree.",
+   "page": "4",
+   "body": [
+    "A gene may be linked to a disease in one paper, and to a drug in another. Each fact helps a little. Together they show whether a target is worth more work.",
+    [
+     "h",
+     "What to look for"
+    ],
+    "Start with direction. “Associated with” is a link, while “causes” is a claim that needs stronger proof. Then check the source, and ask whether another group has found the same thing.",
+    [
+     "key",
+     "A claim you can trace is worth more than a claim you can only repeat."
+    ],
+    "Keep a short note of what you did not find. A gap in the evidence is also useful, because it shows which experiment should come next."
+   ]
+  }
+ ]
+}

@@ -16,6 +16,16 @@
         "email": "akash.gupta@elucidata.io"
       },
       "source": "./plugins/website-library"
+    },
+    {
+      "name": "luminous-gpt",
+      "description": "Beta. Luminous GPT, Elucidata's general-purpose design skill: creates, converts and critiques posts, carousels, stories, blog headers, white papers and deck slides in the Luminous look. Not for web pages.",
+      "version": "0.1.0-beta.1",
+      "author": {
+        "name": "Akash Gupta",
+        "email": "akash.gupta@elucidata.io"
+      },
+      "source": "./plugins/luminous-gpt"
     }
   ]
 }

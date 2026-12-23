@@ -1,0 +1,10 @@
+{
+ "format": "header",
+ "slides": [
+  {
+   "style": "dots",
+   "drawing": "graph-centred",
+   "headline": "Inside a knowledge graph"
+  }
+ ]
+}

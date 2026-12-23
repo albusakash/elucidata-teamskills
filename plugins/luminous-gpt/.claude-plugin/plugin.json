@@ -1,0 +1,9 @@
+{
+  "name": "luminous-gpt",
+  "version": "0.1.0-beta.1",
+  "description": "Beta. Luminous GPT is Elucidata's general-purpose design skill: it creates, converts and critiques posts, carousels, stories, blog headers, white papers and deck slides in the Luminous look. Not for web pages. Created by Akash Gupta.",
+  "author": {
+    "name": "Akash Gupta",
+    "email": "akash.gupta@elucidata.io"
+  }
+}

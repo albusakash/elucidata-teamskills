@@ -1,0 +1,30 @@
+{
+ "format": "portrait",
+ "set": false,
+ "slides": [
+  {
+   "style": "dots",
+   "drawing": "christmas",
+   "headline": "May all your data fall into place",
+   "support": "Merry Christmas from everyone at Elucidata"
+  },
+  {
+   "style": "dots",
+   "drawing": "new-year",
+   "headline": "Something new is starting",
+   "support": "Happy New Year from Elucidata"
+  },
+  {
+   "style": "dots",
+   "drawing": "holi",
+   "headline": "Let the data get colourful",
+   "support": "Happy Holi from Elucidata"
+  },
+  {
+   "style": "dots",
+   "drawing": "republic-day",
+   "label": "26 January",
+   "headline": "Many strands, one story"
+  }
+ ]
+}

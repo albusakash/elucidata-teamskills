@@ -1,0 +1,42 @@
+{
+ "format": "portrait",
+ "set": false,
+ "slides": [
+  {
+   "style": "corner",
+   "label": "Webinar",
+   "headline": "How to read a knowledge graph",
+   "support": "Day and date",
+   "detail": "Time and time zone · Free to join"
+  },
+  {
+   "style": "deep",
+   "label": "We are hiring",
+   "headline": "Come and make biology easier to read",
+   "support": "Open roles across science and engineering"
+  },
+  {
+   "style": "glass",
+   "over": "colour",
+   "headline": "Data that finally works together",
+   "support": "Public and in-house data, in one schema."
+  },
+  {
+   "style": "dots",
+   "drawing": "dna",
+   "label": "Target discovery",
+   "headline": "From 20,000 genes to investment-ready targets"
+  },
+  {
+   "style": "dots",
+   "drawing": "graph-left",
+   "headline": "See how it all connects"
+  },
+  {
+   "style": "dots",
+   "drawing": "graph-centred",
+   "headline": "See how it all connects",
+   "name": "graph-centred"
+  }
+ ]
+}
